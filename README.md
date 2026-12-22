@@ -2,12 +2,11 @@
 
 > A calm companion that helps students balance screen time, mood and study, with small, well-timed suggestions and no guilt.
 
-**▶ Interactive prototype:** [open MindPatch](PROTOTYPE_LINK) · **Figma prototype:** [view in Figma](FIGMA_LINK) · **Course:** Critical and Creative Thinking (CRS: Artificial Intelligence)
+**▶ Interactive prototype:** [open MindPatch](https://shivamm638.github.io/IADAI203-2505469-ShivamBhuva/prototype/) · **Course:** Critical and Creative Thinking (CRS: Artificial Intelligence)
 
 | | |
 |---|---|
-| **Student** | STUDENT_NAME |
-| **School** | SCHOOL_NAME |
+| **Student** | Shivam Bhuva |
 | **Scenario** | Scenario 2: MindPatch, a digital detox and wellness planner |
 
 <p align="center">
@@ -109,7 +108,7 @@ flowchart LR
 
 ## 4. Stage 3: The prototype
 
-**Open it:** [live prototype](PROTOTYPE_LINK), or download this repository and open `prototype/index.html` in any browser. On a computer, a side panel lists things to try and offers demo controls (time of day, and *AI learning: Day 1 / Day 7*). On a phone, the app fills the screen.
+**Open it:** [live prototype](https://shivamm638.github.io/IADAI203-2505469-ShivamBhuva/prototype/), or download this repository and open `prototype/index.html` in any browser. On a computer, a side panel lists things to try and offers demo controls (time of day, and *AI learning: Day 1 / Day 7*). On a phone, the app fills the screen.
 
 It is a high-fidelity, clickable prototype built with HTML, CSS and JavaScript, so the logic really works: logging a low mood changes the AI plan, accepting a walk ticks a habit, and finishing all habits grows the plant and unlocks a badge.
 
@@ -124,7 +123,7 @@ It is a high-fidelity, clickable prototype built with HTML, CSS and JavaScript, 
 
 **Design system.** Lavender `#B9A7F0`, deep lavender `#6B55CC` for actions, mist blue `#A9CDF2`, mint `#BFE6D6` for progress, peach `#F7D4C4` for encouragement, cloud `#F8F6FF` background; Nunito for type. The tone of voice is kind and never guilt-based ("Want to take a short walk?", never "You wasted 3 hours"). See the mood board above.
 
-**Figma.** The exported screens in [`images/figma/`](images/figma/) are linked into a clickable Figma prototype ([how it was built](docs/figma-guide.md)).
+**Figma.** Screen exports for the Figma version are in [`images/figma/`](images/figma/), with a [step-by-step guide](docs/figma-guide.md).
 
 ## 5. Stage 4: AI logic
 
