@@ -109,7 +109,7 @@ flowchart LR
 
 ## 4. Stage 3: The prototype
 
-**Open it:** [live prototype](https://shivamm638.github.io/IADAI203-2505469-ShivamBhuva/prototype/), or download this repository and open `prototype/index.html` in any browser. On a computer, a side panel lists things to try and offers demo controls (time of day, and *AI learning: Day 1 / Day 7*). On a phone, the app fills the screen.
+**Open it:** [live prototype](https://shivamm638.github.io/IADAI203-2505469-ShivamBhuva/prototype/), or download this repository and open `prototype/index.html` in any browser. On a computer it appears inside a phone frame; on a phone it fills the screen.
 
 It is a high-fidelity, clickable prototype built with HTML, CSS and JavaScript, so the logic really works: logging a low mood changes the AI plan, accepting a walk ticks a habit, and finishing all habits grows the plant and unlocks a badge.
 

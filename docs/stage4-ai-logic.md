@@ -92,7 +92,7 @@ From day 6, MindPatch personalises the plan using the user's own logs:
 2. **Which breaks the user actually takes.** Break types that are accepted (or swapped to) move to the front; ones that are always skipped move to the back. In the simulation, walks were chosen 3 times by swapping and breathing was skipped every time it was offered (0 of 5), so walks come first from day 6.
 3. **How mood follows late nights.** The Mood screen shows the user's own pattern, for example "after late-night scrolling, your next-day mood was low 3 of 3 times; after earlier nights: 1 of 2", labelled *a pattern, not proof*.
 
-The user stays in control: personalisation can be switched off at onboarding or on the planner screen, and the planner then falls back to the standard plan without using history. In the prototype, the **AI learning: Day 1 / Day 7** control shows both states.
+The user stays in control: personalisation can be switched off at onboarding or on the planner screen, and the planner then falls back to the standard plan without using history. The README shows the planner on day 1 (standard plan, still learning) next to the personalised plan.
 
 ### Simulated behaviour log
 
