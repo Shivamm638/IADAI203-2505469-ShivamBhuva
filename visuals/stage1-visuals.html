@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MindPatch: Stage 1 visuals</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lav:#B9A7F0; --lav-deep:#6B55CC; --lav-soft:#F1EDFF;
+  --blue:#A9CDF2; --blue-deep:#2F6DB0; --blue-soft:#EAF3FD;
+  --mint:#BFE6D6; --mint-deep:#3F8F6E; --mint-soft:#EAF7F1;
+  --peach:#F7D4C4; --peach-deep:#B4583A; --peach-soft:#FDF1EB;
+  --cloud:#F8F6FF; --ink:#2E2A47; --muted:#625E7C; --line:#E6E2F3;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 0;background:#E9E6F3;font-family:'Nunito','Segoe UI',sans-serif;color:var(--ink)}
+body.single{padding:0;background:var(--cloud)}
+.board{width:1400px;height:900px;margin:0 auto 40px;padding:44px 52px;background:var(--cloud);position:relative;overflow:hidden}
+.board.wide{width:1600px}
+body.single .board{display:none;margin:0}
+body.single .board.on{display:block}
+h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.4px;line-height:1.15}
+h3{margin:0 0 12px;font-size:20px;font-weight:800}
+.sub{margin-top:6px;font-size:18px;color:var(--muted)}
+.brand{position:absolute;top:22px;right:52px;font-size:14px;font-weight:800;letter-spacing:.8px;color:var(--lav-deep);text-transform:uppercase}
+.chip{display:inline-block;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;background:var(--soft,var(--lav-soft))}
+.foot{position:absolute;left:52px;right:52px;bottom:26px;font-size:14.5px;color:var(--muted);line-height:1.5}
+.foot b{color:var(--ink)}
+
+/* persona */
+.p-grid{display:grid;grid-template-columns:430px 1fr;gap:30px;height:100%}
+.p-side{border-radius:28px;padding:34px 32px;display:flex;flex-direction:column;background:linear-gradient(165deg,var(--side-a),var(--side-b))}
+.avatar{width:124px;height:124px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:56px;font-weight:800;color:var(--accent);position:relative;box-shadow:0 10px 24px rgba(46,42,71,.12)}
+.avatar .badge{position:absolute;right:-8px;bottom:-4px;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 12px rgba(46,42,71,.15)}
+.p-side h1{margin-top:22px}
+.tagline{align-self:flex-start;margin-top:10px;background:#fff;color:var(--accent);font-weight:800;font-size:16px;border-radius:999px;padding:6px 14px}
+.who{font-size:17px;line-height:1.5;margin:18px 0 8px}
+.facts{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.45}
+.facts li{padding:9px 0;border-top:1px solid rgba(255,255,255,.85)}
+.quote{margin-top:auto;background:#fff;border-radius:22px 22px 22px 6px;padding:18px 20px;font-size:19px;font-weight:700;line-height:1.45}
+.p-main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr auto;gap:20px;padding-top:30px}
+.card{background:#fff;border-radius:24px;padding:24px 28px;border:1px solid var(--line)}
+.card h3{font-size:23px;margin-bottom:14px}
+.card ul{margin:0;padding-left:22px;font-size:19.5px;line-height:1.75}
+.card .chip{font-size:16.5px;padding:9px 16px}
+.card .chips{display:flex;flex-wrap:wrap;gap:10px}
+.research{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 20px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.research b{color:var(--ink)}
+
+/* empathy map */
+.em-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:600px;margin-top:24px}
+.quad{border-radius:24px;padding:22px 26px}
+.quad.l{padding-right:96px}
+.quad.r{padding-left:96px}
+.quad h4,.pg h4,.tile h4{margin:0 0 14px;font-size:14px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.notes{display:flex;flex-wrap:wrap;gap:12px}
+.notes span{background:#fff;border-radius:14px;padding:11px 15px;font-size:17px;font-weight:600;line-height:1.35;box-shadow:0 2px 8px rgba(46,42,71,.06)}
+.em-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#fff;border:6px solid var(--cloud);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(46,42,71,.12)}
+.em-center .ini{font-size:44px;font-weight:800;color:var(--lav-deep);line-height:1}
+.em-center b{font-size:17px;margin-top:4px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pg div{background:#fff;border-radius:20px;padding:16px 24px;font-size:17px;line-height:1.5;border-left:8px solid var(--c)}
+.pg h4{margin-bottom:4px}
+
+/* journey map */
+.jm{display:grid;grid-template-columns:150px repeat(5,1fr);grid-template-rows:118px 330px auto;margin-top:26px}
+.rl{font-size:14px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);padding-top:8px}
+.rl small{display:block;margin-top:10px;font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;line-height:1.6}
+.mo{padding:0 12px}
+.mo b{display:block;font-size:26px;font-weight:800;color:var(--lav-deep)}
+.mo span{display:block;font-size:17px;line-height:1.4;margin-top:4px}
+.curve{grid-column:2/7;grid-row:2;width:100%;height:100%;border-radius:24px;background:linear-gradient(var(--lav-soft),#fff)}
+.pt{grid-row:2;position:relative;z-index:1}
+.pt div{position:absolute;left:50%;transform:translate(-50%,-31px);display:flex;flex-direction:column;align-items:center}
+.pt i{font-style:normal;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:32px;box-shadow:0 6px 16px rgba(46,42,71,.15)}
+.pt em{font-style:normal;font-weight:800;font-size:16px;margin-top:6px;background:#fff;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.op{padding:18px 10px 0}
+.op div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 18px;font-size:17px;line-height:1.5;height:100%;min-height:160px}
+.op .chip{display:table;margin-bottom:10px;font-size:14px}
+
+/* mood board */
+.mb-head{display:flex;align-items:flex-end;justify-content:space-between}
+.kw{display:flex;gap:10px}
+.kw .chip{font-size:16px;padding:8px 18px}
+.mb{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;height:640px;margin-top:18px}
+.tile{background:#fff;border-radius:24px;padding:22px 24px;border:1px solid var(--line);position:relative;overflow:hidden}
+.scene{grid-row:1/3;padding:0;border:none}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .cap{position:absolute;left:24px;bottom:22px;background:rgba(255,255,255,.88);border-radius:16px;padding:12px 16px;font-weight:800;font-size:18px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sw div{font-size:13.5px;line-height:1.3;color:var(--muted)}
+.sw i{display:block;height:48px;border-radius:14px;margin-bottom:6px;border:1px solid rgba(46,42,71,.08)}
+.sw b{display:block;font-size:14.5px;color:var(--ink)}
+.aa{font-size:84px;font-weight:800;line-height:1;color:var(--lav-deep)}
+.type .h{font-size:24px;font-weight:800;margin-top:12px}
+.type p{font-size:16px;margin:6px 0 0;color:var(--muted)}
+.ui{display:flex;flex-direction:column;gap:10px}
+.ui h4{margin-bottom:4px}
+.slider{display:flex;justify-content:space-between;font-size:28px;padding:0 4px}
+.track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--peach),var(--lav),var(--mint));position:relative;margin:0 14px 4px}
+.track::after{content:'';position:absolute;left:75%;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--lav-deep);transform:translate(-50%,-50%)}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--lav-deep);color:#fff;font-weight:800;border-radius:999px;padding:10px 18px;font-size:15px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.toggle i{width:42px;height:24px;border-radius:99px;background:var(--mint-deep);position:relative}
+.toggle i::after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.notif{background:var(--lav-soft);border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.4}
+.notif small{display:block;font-weight:800;color:var(--lav-deep);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.tone{font-size:15.5px;line-height:1.4}
+.tone .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tone .do,.tone .dont{border-radius:14px;padding:10px 12px}
+.tone .do{background:var(--mint-soft)}
+.tone .dont{background:var(--peach-soft)}
+.tone b{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.do b{color:var(--mint-deep)}
+.dont b{color:var(--peach-deep)}
+.avoid{margin-top:16px;background:#fff;border:1.5px dashed var(--peach-deep);border-radius:18px;padding:13px 20px;font-size:16px}
+.avoid b{color:var(--peach-deep)}
+</style>
+</head>
+<body>
+
+<!-- Persona 1 -->
+<section class="board" id="maya" style="--accent:var(--lav-deep);--side-a:#DCD2FB;--side-b:#F3EFFF;--soft:var(--lav-soft)">
+  <div class="brand">MindPatch · Persona 1 (primary)</div>
+  <div class="p-grid">
+    <aside class="p-side">
+      <div class="avatar">M<span class="badge">📚</span></div>
+      <h1>Maya, 17</h1>
+      <div class="tagline">The stressed exam-prepper</div>
+      <p class="who">Final-year school student preparing for big exams. Lives with her family.</p>
+      <ul class="facts">
+        <li><b>~7 hours a day</b> on her phone outside class</li>
+        <li>Mostly reels and short videos</li>
+        <li>Phone on the desk while studying, next to the bed at night</li>
+      </ul>
+      <div class="quote">“I don't want to quit my phone. I just want to stop feeling worse after using it.”</div>
+    </aside>
+    <div class="p-main">
+      <div class="card"><h3>🎯 Goals</h3><ul><li>Do well in her exams</li><li>Sleep better</li><li>Feel less anxious</li><li>Keep social media: her friends are there</li></ul></div>
+      <div class="card"><h3>😣 Frustrations</h3><ul><li>"Two minutes" on her phone becomes an hour</li><li>Blocker apps feel like punishment, so she deletes them</li><li>Journaling feels like more homework</li></ul></div>
+      <div class="card"><h3>💜 Needs</h3><ul><li>Check-ins under 10 seconds</li><li>Breaks that actually refresh her</li><li>A kind tone, never guilt</li></ul></div>
+      <div class="card"><h3>📱 Features she'll use</h3><div class="chips"><span class="chip">Mood log</span><span class="chip">AI detox planner (study breaks)</span><span class="chip">Bedtime wind-down</span><span class="chip">Habit tracker</span></div></div>
+      <div class="research"><b>Backed by research:</b> 86% of teens sleep with their phone nearby and 37% of young adolescents report sleep trouble from social media (Nakshine et al., 2022) · poor sleep is linked to night-time use, and low mood can drive more scrolling (WHO Europe, 2025)</div>
+    </div>
+  </div>
+</section>
+
+<!-- Persona 2 -->
+<section class="board" id="arjun" style="--accent:var(--blue-deep);--side-a:#CFE3F8;--side-b:#EEF6FE;--soft:var(--blue-soft)">
+  <div class="brand" style="color:var(--blue-deep)">MindPatch · Persona 2</div>
+  <div class="p-grid">
+    <aside class="p-side">
+      <div class="avatar">A<span class="badge">🎮</span></div>
+      <h1>Arjun, 20</h1>
+      <div class="tagline">The always-online college student</div>
+      <p class="who">Second-year university student living in a hostel.</p>
+      <ul class="facts">
+        <li><b>~9 hours a day</b> on screens</li>
+        <li>Online classes, assignments, gaming, group chats</li>
+        <li>Can't separate study screen time from fun</li>
+      </ul>
+      <div class="quote">“Half my screen time is college. Don't lecture me. Help me see which half is hurting me.”</div>
+    </aside>
+    <div class="p-main">
+      <div class="card"><h3>🎯 Goals</h3><ul><li>Balance study and fun</li><li>Stay close to friends</li><li>Feel in control of his time</li></ul></div>
+      <div class="card"><h3>😣 Frustrations</h3><ul><li>"Use your phone less" ignores that his studies are online</li><li>Eye strain and late-night gaming</li><li>Doesn't trust apps that collect personal data</li></ul></div>
+      <div class="card"><h3>💙 Needs</h3><ul><li>Screen time split by category: study vs fun</li><li>Reasons, not rules</li><li>Strong privacy</li><li>Visible rewards</li></ul></div>
+      <div class="card"><h3>📱 Features he'll use</h3><div class="chips"><span class="chip">Screen-time dashboard (sync + categories)</span><span class="chip">Habit tracker with badges</span><span class="chip">Privacy controls</span></div></div>
+      <div class="research"><b>Backed by research:</b> not all screen time is equal, and people misjudge their own screen time (Odgers & Jensen, 2020) · the effect depends on how, why and how much young people use technology, and passive scrolling is linked to lower well-being than active use (WHO Europe, 2025)</div>
+    </div>
+  </div>
+</section>
+
+<!-- Empathy map -->
+<section class="board" id="empathy">
+  <div class="brand">MindPatch · Empathy map</div>
+  <h1>Empathy map: Maya, 17</h1>
+  <div class="sub">Final-year student · exam stress · late-night scrolling</div>
+  <div class="em-grid">
+    <div class="quad l" style="background:var(--lav-soft)"><h4>Says</h4><div class="notes"><span>“Just five more minutes.”</span><span>“I'm so tired.”</span><span>“I can't focus today.”</span></div></div>
+    <div class="quad r" style="background:var(--blue-soft)"><h4>Thinks</h4><div class="notes"><span>“Everyone else is studying more than me.”</span><span>“If I put my phone away I'll miss something.”</span><span>“These apps just make me feel guilty.”</span></div></div>
+    <div class="quad l" style="background:var(--mint-soft)"><h4>Does</h4><div class="notes"><span>Checks her phone in every study block</span><span>Scrolls in bed past midnight</span><span>Installs blocker apps, then deletes them</span><span>Takes "breaks" on the same phone</span></div></div>
+    <div class="quad r" style="background:var(--peach-soft)"><h4>Feels</h4><div class="notes"><span>😟 Anxious</span><span>😔 Guilty</span><span>🥱 Drained</span><span>😌 Briefly relieved while scrolling, then worse</span></div></div>
+    <div class="em-center"><span class="ini">M</span><b>Maya</b></div>
+  </div>
+  <div class="pg">
+    <div style="--c:var(--peach)"><h4>Pains</h4>Poor sleep · lost study time · guilt · tools that punish her</div>
+    <div style="--c:var(--mint)"><h4>Gains</h4>Feeling in control · better sleep · calmer study sessions · small daily wins</div>
+  </div>
+</section>
+
+<!-- Emotional journey -->
+<section class="board wide" id="journey">
+  <div class="brand">MindPatch · Emotional journey</div>
+  <h1>Maya's emotional journey: a school day</h1>
+  <div class="sub">Where she struggles, and where MindPatch can help</div>
+  <div class="jm">
+    <div class="rl" style="grid-row:1">Moment</div>
+    <div class="mo" style="grid-column:2"><b>7:00</b><span>Wakes up tired after late scrolling</span></div>
+    <div class="mo" style="grid-column:3"><b>16:00</b><span>Starts studying, phone on the desk</span></div>
+    <div class="mo" style="grid-column:4"><b>17:30</b><span>A "quick check" turns into 40 minutes</span></div>
+    <div class="mo" style="grid-column:5"><b>21:00</b><span>Scrolls as a "reward"</span></div>
+    <div class="mo" style="grid-column:6"><b>23:30</b><span>Still in bed with her phone, worried about tomorrow</span></div>
+
+    <div class="rl" style="grid-row:2">Feeling<small>↑ better<br>↓ worse</small></div>
+    <svg class="curve" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="45" x2="1000" y2="45" stroke="#B9A7F0" stroke-width="1.5" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>
+      <path d="M0,60 L100,60 C200,60 200,52.5 300,52.5 C400,52.5 400,67.5 500,67.5 C600,67.5 600,37.5 700,37.5 C800,37.5 800,75 900,75 L1000,75 L1000,100 L0,100 Z" fill="#B9A7F0" opacity=".22"/>
+      <path d="M0,60 L100,60 C200,60 200,52.5 300,52.5 C400,52.5 400,67.5 500,67.5 C600,67.5 600,37.5 700,37.5 C800,37.5 800,75 900,75 L1000,75" fill="none" stroke="#6B55CC" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="pt" style="grid-column:2"><div style="top:60%"><i>😩</i><em>Groggy</em></div></div>
+    <div class="pt" style="grid-column:3"><div style="top:52.5%"><i>😐</i><em>Distracted</em></div></div>
+    <div class="pt" style="grid-column:4"><div style="top:67.5%"><i>😟</i><em>Guilty</em></div></div>
+    <div class="pt" style="grid-column:5"><div style="top:37.5%"><i>😌</i><em>Brief relief</em></div></div>
+    <div class="pt" style="grid-column:6"><div style="top:75%"><i>😰</i><em>Anxious</em></div></div>
+
+    <div class="rl" style="grid-row:3;padding-top:26px">MindPatch opportunity</div>
+    <div class="op" style="grid-column:2"><div><span class="chip">Mood Logging</span>1-tap morning mood check</div></div>
+    <div class="op" style="grid-column:3"><div><span class="chip">AI Detox Planner</span>Study plan with built-in breaks</div></div>
+    <div class="op" style="grid-column:4"><div><span class="chip">AI Detox Planner</span>Suggests a real break: walk, water, stretch. No blame.</div></div>
+    <div class="op" style="grid-column:5"><div><span class="chip">Gratitude Journal</span>3 lines, 1 minute, instead of more scrolling</div></div>
+    <div class="op" style="grid-column:6"><div><span class="chip">Habit Tracker</span>Wind-down nudge and a phone-out-of-the-bedroom habit</div></div>
+  </div>
+  <div class="foot"><b>Biggest opportunities: the study break and bedtime.</b> Screen time is linked to academic stress (Nakshine et al., 2022), and poor sleep to night-time and pre-bedtime use (WHO Europe, 2025).</div>
+</section>
+
+<!-- Mood board -->
+<section class="board" id="moodboard">
+  <div class="brand">MindPatch · Mood board</div>
+  <div class="mb-head">
+    <div><h1>Mood board: calm, kind, light</h1><div class="sub">Visual direction for the MindPatch app</div></div>
+    <div class="kw"><span class="chip">Calm</span><span class="chip" style="background:var(--blue-soft)">Kind</span><span class="chip" style="background:var(--mint-soft)">Light</span><span class="chip" style="background:var(--peach-soft)">Hopeful</span></div>
+  </div>
+  <div class="mb">
+    <div class="tile scene">
+      <svg viewBox="0 0 460 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9BCF5"/><stop offset=".55" stop-color="#DDEBFA"/><stop offset="1" stop-color="#F8F6FF"/></linearGradient></defs>
+        <rect width="460" height="640" fill="url(#sky)"/>
+        <circle cx="350" cy="120" r="72" fill="#fff" opacity=".25"/>
+        <circle cx="350" cy="120" r="42" fill="#FFF7E6"/>
+        <g fill="#fff"><circle cx="80" cy="90" r="2.4"/><circle cx="140" cy="58" r="2"/><circle cx="222" cy="110" r="2.4"/><circle cx="60" cy="170" r="2"/><circle cx="268" cy="66" r="2"/><circle cx="420" cy="210" r="2.2"/></g>
+        <g fill="#fff" opacity=".75"><ellipse cx="110" cy="232" rx="70" ry="20"/><ellipse cx="150" cy="218" rx="45" ry="22"/><ellipse cx="335" cy="282" rx="60" ry="16"/></g>
+        <path d="M0,440 C120,390 260,420 460,370 L460,640 L0,640 Z" fill="#D5EEE3"/>
+        <path d="M0,500 C140,455 300,490 460,450 L460,640 L0,640 Z" fill="#BFE6D6"/>
+        <path d="M230,530 C230,500 228,480 232,455" fill="none" stroke="#4E9E7C" stroke-width="6" stroke-linecap="round"/>
+        <path d="M231,492 C200,490 182,470 186,448 C210,448 228,466 231,492 Z" fill="#7CC8A4"/>
+        <path d="M232,472 C256,464 270,442 262,422 C240,426 228,448 232,472 Z" fill="#95D5B7"/>
+        <path d="M190,528 H270 Q276,528 276,534 V542 H184 V534 Q184,528 190,528 Z" fill="#F2BCA6"/>
+        <path d="M194,542 H266 L257,590 Q256,598 248,598 H212 Q204,598 203,590 Z" fill="#F7D4C4"/>
+      </svg>
+      <div class="cap">Calm · slow · growing 🌱</div>
+    </div>
+    <div class="tile">
+      <h4>Colour palette</h4>
+      <div class="sw">
+        <div><i style="background:#B9A7F0"></i><b>Lavender</b>#B9A7F0 · main colour</div>
+        <div><i style="background:#6B55CC"></i><b>Deep lavender</b>#6B55CC · buttons</div>
+        <div><i style="background:#A9CDF2"></i><b>Mist blue</b>#A9CDF2 · charts</div>
+        <div><i style="background:#BFE6D6"></i><b>Mint</b>#BFE6D6 · progress</div>
+        <div><i style="background:#F7D4C4"></i><b>Peach</b>#F7D4C4 · encouragement</div>
+        <div><i style="background:#F8F6FF"></i><b>Cloud</b>#F8F6FF · background</div>
+      </div>
+    </div>
+    <div class="tile type">
+      <h4>Typography</h4>
+      <div class="aa">Aa</div>
+      <div style="font-weight:700;margin-top:6px">Nunito: rounded, friendly, easy to read</div>
+      <div class="h">How are you feeling today?</div>
+      <p>Time for a 5-minute breathing break 🌿</p>
+      <p>Text in Ink #2E2A47, with plenty of white space</p>
+    </div>
+    <div class="tile ui">
+      <h4>UI elements</h4>
+      <div class="slider"><span>😞</span><span>😕</span><span>😐</span><span>🙂</span><span>😄</span></div>
+      <div class="track"></div>
+      <div class="row"><span class="btn">Start wind-down 🌙</span><span class="toggle"><i></i>Quiet hours</span></div>
+      <div class="row"><span class="chip" style="background:var(--mint-soft)">🌱 6-day streak · rest day used</span></div>
+      <div class="notif"><small>MindPatch · now</small>You've studied for 50 minutes. Stretch for 5? 🌿</div>
+    </div>
+    <div class="tile tone">
+      <h4>Tone of voice</h4>
+      <div class="pair"><div class="do"><b>Do</b>"Nice work! A rest day kept your streak safe 🌱"</div><div class="dont"><b>Don't</b>"You broke your streak!"</div></div>
+      <div class="pair"><div class="do"><b>Do</b>"Want to take a short walk?"</div><div class="dont"><b>Don't</b>"You wasted 3 hours today."</div></div>
+    </div>
+  </div>
+  <div class="avoid"><b>Avoid:</b> red alerts · harsh black · crowded dashboards · guilt messages · endless feeds · flashing badges</div>
+</section>
+
+<script>
+  // ?board=<id> shows one board at its exact size (used for the PNG exports)
+  const b = new URLSearchParams(location.search).get('board');
+  if (b) { document.body.classList.add('single'); document.getElementById(b).classList.add('on'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MindPatch: Stage 2 and 4 visuals</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#B9A7F0;--lav-deep:#6B55CC;--lav-soft:#F1EDFF;--blue-soft:#EAF3FD;--mint-soft:#EAF7F1;--peach-soft:#FDF1EB;--cloud:#F8F6FF;--ink:#2E2A47;--muted:#625E7C;--line:#E6E2F3}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 0;background:#E9E6F3;font-family:'Nunito','Segoe UI',sans-serif;color:var(--ink)}
+body.single{padding:0;background:var(--cloud)}
+.board{width:1400px;height:900px;margin:0 auto 40px;padding:44px 52px;background:var(--cloud);position:relative;overflow:hidden}
+.board.wide{width:1600px}
+.board.tall{width:1400px;height:2000px}
+body.single .board{display:none;margin:0}
+body.single .board.on{display:block}
+h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.4px}
+.sub{margin-top:6px;font-size:18px;color:var(--muted)}
+.brand{position:absolute;top:22px;right:52px;font-size:14px;font-weight:800;letter-spacing:.8px;color:var(--lav-deep);text-transform:uppercase}
+.foot{position:absolute;left:52px;right:52px;bottom:26px;font-size:14.5px;color:var(--muted)}
+
+/* SCAMPER */
+.sc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+.sc .c{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 22px 20px;height:330px;display:flex;flex-direction:column}
+.sc .c.q{background:linear-gradient(160deg,#DCD2FB,#E3F0FC);border:none;justify-content:center}
+.sc .L{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff;background:var(--lav-deep)}
+.sc h3{margin:14px 0 8px;font-size:21px}
+.sc p{margin:0;font-size:16.5px;line-height:1.5}
+.sc .idea{margin-top:auto;font-size:14px;font-weight:800;color:var(--lav-deep);background:var(--lav-soft);border-radius:12px;padding:8px 12px}
+
+/* wireframes */
+.wf{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:26px}
+.ph{height:500px;border:3px solid #55526A;border-radius:30px;background:#fff;padding:16px 12px 10px;display:flex;flex-direction:column;gap:9px;position:relative}
+.ph .t{height:18px;width:70%;background:#C9C7D3;border-radius:6px}
+.ph .b{background:#ECEBF1;border:2px dashed #B3B1C0;border-radius:10px}
+.ph .line{height:9px;background:#DAD9E2;border-radius:5px}
+.ph .pill{height:22px;border-radius:11px;background:#ECEBF1;border:2px solid #C9C7D3;flex:1}
+.ph .circle{border-radius:50%;background:#ECEBF1;border:2px dashed #B3B1C0;margin:0 auto}
+.ph .btn{height:30px;border-radius:15px;background:#8A879B}
+.ph .nav{margin-top:auto;height:26px;border-top:2px solid #DAD9E2;display:flex;justify-content:space-around;align-items:center}
+.ph .nav i{width:12px;height:12px;border-radius:50%;background:#B3B1C0}
+.ph .nav i.on{background:#55526A}
+.row{display:flex;gap:6px;align-items:center}
+.wl{font-family:'Patrick Hand',cursive;font-size:23px;text-align:center;margin-top:12px}
+.wn{font-family:'Patrick Hand',cursive;font-size:17px;color:var(--muted);text-align:center;line-height:1.25;margin-top:2px}
+.ann{position:absolute;font-family:'Patrick Hand',cursive;font-size:15px;color:#B4583A;background:#FFF6EE;border:1px solid #F2C4AE;border-radius:8px;padding:1px 6px;white-space:nowrap}
+
+/* mermaid boards */
+.mm{height:calc(100% - 130px);margin-top:20px}
+.mm pre.mermaid{height:100%}
+.mm svg{width:100%!important;height:100%!important;max-width:none!important}  /* fill the board; the viewBox keeps proportions */
+pre.mermaid{margin:0;font-family:'Nunito',sans-serif}
+</style>
+</head>
+<body>
+
+<section class="board" id="scamper">
+  <div class="brand">MindPatch · Stage 2 · SCAMPER</div>
+  <h1>SCAMPER: ideas for MindPatch</h1>
+  <div class="sub">How might we make digital balance feel supportive instead of restrictive?</div>
+  <div class="sc">
+    <div class="c"><div class="L">S</div><h3>Substitute</h3><p>Swap app blockers and hard limits for gentle, well-timed suggestions.</p><div class="idea">→ Nudges, not bans</div></div>
+    <div class="c"><div class="L" style="background:#2F6DB0">C</div><h3>Combine</h3><p>Put mood logs and screen-time data together so the planner can see how screens affect feelings.</p><div class="idea">→ AI detox planner</div></div>
+    <div class="c"><div class="L" style="background:#2F7D5D">A</div><h3>Adapt</h3><p>Borrow Forest's growing plant, but it never dies. Rest days keep the streak safe.</p><div class="idea">→ Streak plant</div></div>
+    <div class="c"><div class="L" style="background:#A8502F">M</div><h3>Modify</h3><p>Shrink every action: one tap to log mood, three short lines to journal.</p><div class="idea">→ 1-tap check-in</div></div>
+    <div class="c"><div class="L" style="background:#2F6DB0">P</div><h3>Put to another use</h3><p>Use the phone's own Screen Time / Digital Wellbeing data as a mirror for reflection, not a scoreboard.</p><div class="idea">→ Sync, then reflect</div></div>
+    <div class="c"><div class="L" style="background:#2F7D5D">E</div><h3>Eliminate</h3><p>Remove guilt messages, red alerts, ads and endless feeds. Cap nudges at 3 a day.</p><div class="idea">→ Calm by design</div></div>
+    <div class="c"><div class="L" style="background:#A8502F">R</div><h3>Reverse</h3><p>Most apps reward time spent in them. MindPatch rewards time spent away: walks and early nights.</p><div class="idea">→ Offline rewards</div></div>
+    <div class="c q"><h3 style="margin-top:0">Chosen direction</h3><p>A calm companion that connects mood, screen habits and study routines, and suggests small, well-timed changes, with no guilt.</p></div>
+  </div>
+</section>
+
+<section class="board wide" id="wireframes">
+  <div class="brand">MindPatch · Stage 2 · Low-fidelity wireframes</div>
+  <h1>Low-fidelity wireframes: six core screens</h1>
+  <div class="sub">Sketched before the high-fidelity prototype · layout, priority and flow only</div>
+  <div class="wf">
+    <div><div class="ph">
+      <div class="t"></div>
+      <div class="circle" style="width:96px;height:96px;margin-top:8px"></div>
+      <div class="line" style="width:50%;margin:0 auto"></div>
+      <div class="b" style="height:14px;border-radius:7px"></div>
+      <div class="row"><div class="pill"></div><div class="pill"></div><div class="pill"></div></div>
+      <div class="row"><div class="pill"></div><div class="pill"></div></div>
+      <div class="b" style="height:54px"></div>
+      <div class="btn"></div>
+      <div class="b" style="height:70px"></div>
+      <div class="nav"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      <span class="ann" style="top:108px;right:-16px">emoji slider</span></div>
+      <div class="wl">Mood logger</div><div class="wn">Emoji + slider, optional tags and note, weekly pattern</div></div>
+
+    <div><div class="ph">
+      <div class="t"></div>
+      <div class="b" style="height:70px"></div>
+      <div class="row"><div class="pill"></div><div class="pill"></div></div>
+      <div class="line"></div><div class="line" style="width:80%"></div><div class="line" style="width:60%"></div><div class="line" style="width:40%"></div>
+      <div class="b" style="height:90px;display:flex;align-items:flex-end;gap:4px;padding:6px"></div>
+      <div class="btn" style="background:#C9C7D3"></div>
+      <div class="nav"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <span class="ann" style="top:132px;right:-10px">sync or type in</span></div>
+      <div class="wl">Screen-time tracker</div><div class="wn">Total, sync or manual entry, categories, peak hours</div></div>
+
+    <div><div class="ph">
+      <div class="t"></div>
+      <div class="row"><div class="pill"></div><div class="pill"></div><div class="pill"></div></div>
+      <div class="row" style="align-items:flex-start"><div class="circle" style="width:16px;height:16px;margin:10px 0 0;flex:none"></div><div class="b" style="height:70px;flex:1"></div></div>
+      <div class="row" style="align-items:flex-start"><div class="circle" style="width:16px;height:16px;margin:10px 0 0;flex:none"></div><div class="b" style="height:70px;flex:1"></div></div>
+      <div class="row" style="align-items:flex-start"><div class="circle" style="width:16px;height:16px;margin:10px 0 0;flex:none"></div><div class="b" style="height:70px;flex:1"></div></div>
+      <div class="b" style="height:46px;background:#F4F2FA"></div>
+      <div class="btn"></div>
+      <div class="nav"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      <span class="ann" style="top:150px;right:-14px">"Why?" on each</span></div>
+      <div class="wl">AI detox planner</div><div class="wn">Inputs, timeline of breaks, accept / swap / skip</div></div>
+
+    <div><div class="ph">
+      <div class="t"></div>
+      <div class="row"><div class="circle" style="width:18px;height:18px;margin:0;flex:none"></div><div class="b" style="height:26px;flex:1"></div></div>
+      <div class="row"><div class="circle" style="width:18px;height:18px;margin:0;flex:none"></div><div class="b" style="height:26px;flex:1"></div></div>
+      <div class="row"><div class="circle" style="width:18px;height:18px;margin:0;flex:none"></div><div class="b" style="height:26px;flex:1"></div></div>
+      <div class="row"><div class="pill"></div><div class="pill"></div></div>
+      <div class="row"><div class="b" style="width:30px;height:30px"></div><div class="b" style="width:30px;height:30px"></div><div class="b" style="width:30px;height:30px"></div><div class="b" style="width:30px;height:30px"></div></div>
+      <div class="btn"></div>
+      <div class="line"></div><div class="line" style="width:70%"></div><div class="line" style="width:85%"></div>
+      <div class="nav"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+      <span class="ann" style="top:40px;right:-8px">3 short lines</span></div>
+      <div class="wl">Gratitude journal</div><div class="wn">Three good things, idea prompts, stickers, past entries</div></div>
+
+    <div><div class="ph">
+      <div class="row"><div class="circle" style="width:80px;height:80px;margin:0;flex:none"></div><div style="flex:1"><div class="line" style="margin-bottom:6px"></div><div class="line" style="width:60%"></div></div></div>
+      <div class="b" style="height:26px"></div>
+      <div class="row"><div class="circle" style="width:20px;height:20px;margin:0;flex:none"></div><div class="line" style="flex:1"></div></div>
+      <div class="row"><div class="circle" style="width:20px;height:20px;margin:0;flex:none"></div><div class="line" style="flex:1"></div></div>
+      <div class="row"><div class="circle" style="width:20px;height:20px;margin:0;flex:none"></div><div class="line" style="flex:1"></div></div>
+      <div class="row"><div class="circle" style="width:20px;height:20px;margin:0;flex:none"></div><div class="line" style="flex:1"></div></div>
+      <div class="row"><div class="b" style="height:50px;flex:1"></div><div class="b" style="height:50px;flex:1"></div><div class="b" style="height:50px;flex:1"></div></div>
+      <div class="row"><div class="b" style="height:50px;flex:1"></div><div class="b" style="height:50px;flex:1"></div><div class="b" style="height:50px;flex:1"></div></div>
+      <div class="nav"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+      <span class="ann" style="top:26px;right:-10px">plant grows</span></div>
+      <div class="wl">Habit tracker</div><div class="wn">Streak plant, rest day, today's habits, badges</div></div>
+
+    <div><div class="ph">
+      <div class="t"></div>
+      <div class="b" style="height:70px"></div>
+      <div class="circle" style="width:110px;height:110px;margin-top:6px"></div>
+      <div class="btn"></div>
+      <div class="row"><div class="circle" style="width:20px;height:20px;margin:0;flex:none"></div><div class="line" style="flex:1"></div></div>
+      <div class="row"><div class="circle" style="width:20px;height:20px;margin:0;flex:none"></div><div class="line" style="flex:1"></div></div>
+      <div class="row"><div class="circle" style="width:20px;height:20px;margin:0;flex:none"></div><div class="line" style="flex:1"></div></div>
+      <div class="nav"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <span class="ann" style="top:150px;right:-8px">breathing circle</span></div>
+      <div class="wl">Daily tips</div><div class="wn">Tip of the day, 1-minute breathing, more ideas</div></div>
+  </div>
+</section>
+
+<section class="board" id="mindmap">
+  <div class="brand">MindPatch · Stage 2 · Mind map</div>
+  <h1>Mind map: what MindPatch needs</h1>
+  <div class="sub">Features grouped around the five compulsory features, plus ethics</div>
+  <div class="mm"><pre class="mermaid">
+mindmap
+  root((MindPatch))
+    Mood logging
+      Emoji slider
+      Colour cues
+      Tags and a note
+      Weekly pattern
+    Screen time
+      Sync or manual entry
+      Study vs fun categories
+      Peak hours
+    AI detox planner
+      Rules R1 to R6
+      Learns after 5 days
+      Explains why
+    Gratitude journal
+      Three good things
+      Idea prompts
+      Stays on the phone
+    Habit tracker
+      Streak plant
+      Rest days
+      Badges and goals
+    Ethics
+      Consent first
+      Quiet hours
+      Get help link
+  </pre></div>
+</section>
+
+<section class="board wide" id="userflow">
+  <div class="brand">MindPatch · Stage 2 · User flow</div>
+  <h1>User flow and navigation</h1>
+  <div class="sub">Five tabs (Home, Mood, Planner, Journal, Habits); Screen time and Tips open from Home</div>
+  <div class="mm"><pre class="mermaid">
+flowchart LR
+  A["Welcome: goals and privacy choices"] --> B(("Home"))
+  B -->|one tap| C["Mood logger"]
+  B --> D["Screen-time dashboard"]
+  B --> E["AI detox planner"]
+  B --> F["Gratitude journal"]
+  B --> G["Habit tracker"]
+  B --> H["Daily tips and breathing"]
+  N["Gentle nudge, max 3 a day"] -->|Let's go| E
+  C -->|low mood and 2h+ screen time| E
+  D -->|plan a calmer evening| E
+  E -->|accept a walk| G
+  F -->|save 3 good things| G
+  C -->|low mood 3 days in a row| S["Support card: find a helpline"]
+  G -->|all habits done| R["Plant grows and badge unlocked"]
+  </pre></div>
+</section>
+
+<section class="board tall" id="aiflow">
+  <div class="brand">MindPatch · Stage 4 · AI logic</div>
+  <h1>How the AI detox planner decides</h1>
+  <div class="sub">Rule-based logic with a learning step after 5 days · the same rules run inside the prototype</div>
+  <div class="mm"><pre class="mermaid">
+flowchart TD
+  IN["Inputs: mood, screen time by category, time of day, study blocks, bedtime, past logs"] --> Q{"Quiet hours?"}
+  Q -->|"yes: 23:00 to 07:00"| QW["No nudges. Wind-down shown in the app only"]
+  Q -->|no| R1{"R1: mood below 3 and 2h+ screen?"}
+  R1 -->|yes| A1["Suggest a 20-minute offline break now"]
+  R1 -->|no| R2
+  A1 --> R2{"R2: study block ending later?"}
+  R2 -->|yes| A2["Short break at each block end, never mid-focus"]
+  R2 -->|no| R3
+  A2 --> R3{"R3: 5+ days of logs?"}
+  R3 -->|yes| L["Learned wind-down: earlier of bedtime minus 30 min or late-scrolling start plus 30 min"]
+  R3 -->|no| D["Standard wind-down 30 min before bedtime"]
+  L --> R4{"R4: low mood 3 days running?"}
+  D --> R4
+  R4 -->|yes| S["Support card with helpline; keep one break"]
+  R4 -->|no| R5{"R5: mood 4 or more?"}
+  R5 -->|yes| LT["Light plan: one break plus wind-down"]
+  R5 -->|no| R6
+  S --> R6["R6: rank by importance, max 3 nudges a day"]
+  LT --> R6
+  QW --> OUT
+  R6 --> OUT["Today's plan, each step with a Why? explanation"]
+  OUT --> FB["User accepts, swaps or skips"]
+  FB --> LOG[("Logs: mood, screen time, accepted breaks")]
+  LOG -->|next day| R3
+  </pre></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  const b = new URLSearchParams(location.search).get('board');
+  if (b) { document.body.classList.add('single'); document.getElementById(b).classList.add('on'); }
+  mermaid.initialize({startOnLoad:false, theme:'base', fontFamily:'Nunito, Segoe UI, sans-serif',
+    themeVariables:{primaryColor:'#F1EDFF', primaryBorderColor:'#6B55CC', primaryTextColor:'#2E2A47', lineColor:'#6B55CC', secondaryColor:'#EAF3FD', tertiaryColor:'#EAF7F1', fontSize:'18px'},
+    flowchart:{curve:'basis', nodeSpacing:34, rankSpacing:40, htmlLabels:true, wrappingWidth:280}, mindmap:{padding:18}});
+  // render only visible diagrams so each one is laid out at its real size
+  const targets = [...document.querySelectorAll('.board' + (b ? '.on' : '') + ' pre.mermaid')];
+  document.fonts.ready.then(() => mermaid.run({nodes: targets}));
+</script>
+</body>
+</html>

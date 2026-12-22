@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MindPatch · Interactive prototype</title>
+<meta name="description" content="MindPatch: an AI-assisted digital detox and wellness planner for students (interactive prototype).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lav:#B9A7F0;--lav-deep:#6B55CC;--lav-soft:#F1EDFF;--lav-2:#E4DCFC;
+  --blue:#A9CDF2;--blue-deep:#2F6DB0;--blue-soft:#EAF3FD;
+  --mint:#BFE6D6;--mint-deep:#2F7D5D;--mint-soft:#EAF7F1;
+  --peach:#F7D4C4;--peach-deep:#A8502F;--peach-soft:#FDF1EB;
+  --cloud:#F8F6FF;--ink:#2E2A47;--muted:#5F5B78;--line:#E6E2F3;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(1100px 700px at 15% -10%,#E9E1FF 0,transparent 60%),radial-gradient(900px 600px at 110% 110%,#DDEBFA 0,transparent 60%),var(--cloud);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lav-deep);outline-offset:2px;border-radius:10px}
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:56px;padding:32px 24px}
+
+/* side panel (desktop only) */
+.panel{width:340px;flex:none}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--lav-deep);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px}
+.panel h1{font-size:30px;line-height:1.15;margin:16px 0 8px;letter-spacing:-.4px}
+.panel p{color:var(--muted);line-height:1.55;margin:0 0 14px;font-size:15.5px}
+.panel h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:14px}
+.jump button.on{background:var(--lav-deep);border-color:var(--lav-deep);color:#fff}
+.try{margin:0;padding-left:20px;line-height:1.7;font-size:15px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px}
+.seg button.on{background:var(--lav-soft);color:var(--lav-deep)}
+.ctl-label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.reset{border:1.5px dashed var(--lav);background:none;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--lav-deep)}
+.panel .small{font-size:13.5px}
+
+/* phone */
+.phone{position:relative;width:414px;height:868px;flex:none;border-radius:60px;padding:12px;background:#1F1C30;box-shadow:0 40px 90px rgba(46,42,71,.30),inset 0 0 0 2px #3B3752}
+.screen{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;background:var(--cloud);display:flex;flex-direction:column}
+.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:32px;border-radius:20px;background:#1F1C30;z-index:20}
+.status{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:8px 32px 0;font-weight:800;font-size:15px}
+.status .icons{display:flex;gap:6px;align-items:center;font-size:12px;letter-spacing:-1px}
+.batt{width:24px;height:12px;border:2px solid var(--ink);border-radius:4px;position:relative}
+.batt::after{content:'';position:absolute;top:1px;bottom:1px;left:1px;right:5px;background:var(--ink);border-radius:1px}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 20px 28px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.enter{animation:enter .25s ease}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tabbar{flex:none;display:flex;justify-content:space-around;padding:8px 8px 24px;background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:66px;padding:7px 0 6px;border-radius:16px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--lav-deep);background:var(--lav-soft)}
+
+/* shared pieces */
+.head{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.head .grow1{flex:1}
+.h1{font-size:27px;font-weight:800;letter-spacing:-.3px;line-height:1.15;margin:0}
+.sub{color:var(--muted);font-size:15px;margin-top:4px}
+.av{width:42px;height:42px;border-radius:50%;background:var(--lav-2);color:var(--lav-deep);display:grid;place-items:center;font-weight:800;flex:none}
+.back{border:0;background:#fff;width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line);font-size:24px;line-height:1;flex:none}
+.card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
+.card.tint{background:var(--lav-soft);border-color:transparent}
+.card.mint{background:var(--mint-soft);border-color:transparent}
+.card.peach{background:var(--peach-soft);border-color:transparent}
+.card.blue{background:var(--blue-soft);border-color:transparent}
+.tap{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tap:hover{box-shadow:0 6px 18px rgba(46,42,71,.08)}
+.tap:active{transform:scale(.985)}
+.label{font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.muted{color:var(--muted)}
+.link{border:0;background:none;padding:6px 0;color:var(--lav-deep);font-weight:800;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;min-height:50px;padding:12px 20px;font-weight:800;font-size:16px;background:var(--lav-deep);color:#fff;width:100%;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--lav-deep);border:1.5px solid var(--lav-2)}
+.btn.sm{min-height:42px;padding:8px 16px;font-size:14.5px;width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-weight:700;font-size:14.5px;min-height:40px}
+.chip.on{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-deep)}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:800;background:var(--lav-soft);color:var(--lav-deep);white-space:nowrap}
+.tag.mint{background:var(--mint-soft);color:var(--mint-deep)}
+.tag.gray{background:#F1F0F5;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.grid2 .card{margin:0}
+
+/* one-tap mood */
+.moods{display:flex;justify-content:space-between;gap:6px;margin-top:12px}
+.moods button{flex:1;height:54px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-size:28px;transition:transform .15s}
+.moods button:hover{transform:translateY(-2px)}
+
+/* switch */
+.switch{position:relative;width:50px;height:30px;flex:none;border:0;border-radius:99px;background:#CFCBDD;transition:background .2s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--mint-deep)}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.switch:disabled{opacity:.75;cursor:default}
+
+/* stacked bar */
+.stack{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:12px 0 10px;background:#F1F0F5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* mood screen */
+.moodface{width:150px;height:150px;margin:6px auto 10px;border-radius:50%;display:grid;place-items:center;font-size:84px;transition:background .3s;box-shadow:inset 0 0 0 10px rgba(255,255,255,.6)}
+.moodname{text-align:center;font-weight:800;font-size:20px;margin-bottom:12px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:12px;border-radius:99px;background:linear-gradient(90deg,#F2B8A0,#CFC4F5,#8FD1B5)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--lav-deep);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--lav-deep)}
+.scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:8px}
+textarea,.field{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;resize:none;font-size:15.5px}
+textarea:focus,.field:focus{border-color:var(--lav);outline:none;box-shadow:0 0 0 4px var(--lav-soft)}
+.week{display:flex;justify-content:space-between;align-items:flex-end;height:150px;padding-top:8px}
+.wcol{display:flex;flex-direction:column;align-items:center;gap:6px;width:38px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.wbar{display:block;width:26px;border-radius:10px 10px 6px 6px}
+.wmoon{height:18px;font-size:14px}
+.note{background:var(--lav-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin:2px 0 8px}
+
+/* screen time */
+.catrow{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.catrow:first-of-type{border-top:0}
+.catbar{grid-column:1/-1;height:8px;border-radius:99px;background:#F1F0F5;overflow:hidden}
+.catbar i{display:block;height:100%;border-radius:99px}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.stepper button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:18px;line-height:1}
+.hours{display:flex;align-items:flex-end;gap:4px;height:90px;margin-top:10px}
+.hours i{flex:1;background:var(--lav-2);border-radius:5px 5px 2px 2px;min-height:3px}
+.hours i.peak{background:var(--lav-deep)}
+.hlabels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-top:6px}
+.spin{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* planner */
+.inputs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.inputs span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.tl{position:relative;padding-left:66px}
+.tl::before{content:'';position:absolute;left:51px;top:12px;bottom:12px;width:2px;background:var(--lav-2)}
+.item{position:relative;margin-bottom:12px}
+.item .time{position:absolute;left:-66px;top:16px;width:38px;text-align:right;font-weight:800;font-size:14px;color:var(--lav-deep)}
+.item .time.nowt{color:var(--peach-deep)}
+.item::before{content:'';position:absolute;left:-22px;top:19px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--lav-deep)}
+.item .card{margin:0;padding:14px 14px 12px}
+.item.done .card{background:var(--mint-soft);border-color:transparent}
+.item.skipped .card{opacity:.55}
+.ititle{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:16px;line-height:1.3}
+.ititle .ic{font-size:22px;line-height:1}
+.isub{color:var(--muted);font-size:13.5px;margin:3px 0 8px 32px}
+.iact{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.iact button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-weight:800;font-size:13px;min-height:36px}
+.whyb{border:0;background:none;color:var(--lav-deep);font-weight:800;font-size:13px;padding:2px 0 2px 6px;min-height:28px;white-space:nowrap}
+.iact button.ok{background:var(--lav-deep);border-color:var(--lav-deep);color:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:14px}
+summary{font-weight:800;cursor:pointer;min-height:28px}
+.rules{margin:10px 0 2px;padding:0;list-style:none;font-size:14px;line-height:1.45}
+.rules li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.rules b{color:var(--lav-deep);flex:none}
+
+/* journal */
+.jline{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.jline span{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--lav-deep);display:grid;place-items:center;font-weight:800;flex:none}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chips.scroll .chip{flex:none}
+.stickers{display:flex;gap:8px}
+.stickers button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:22px}
+.stickers button.on{border-color:var(--lav);background:var(--lav-soft)}
+.entry{border-left:4px solid var(--lav);padding:2px 0 2px 12px;margin:12px 0}
+.entry ul{margin:6px 0 0;padding-left:18px;line-height:1.55;font-size:14.5px}
+
+/* habits */
+.hero{display:flex;align-items:center;gap:14px}
+.hero svg{flex:none}
+.grew{animation:grow .6s ease}
+@keyframes grow{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.habit{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.habit:first-of-type{border-top:0}
+.check{width:36px;height:36px;flex:none;border-radius:50%;border:2px solid var(--lav);background:#fff;display:grid;place-items:center;font-weight:800;color:#fff;transition:background .2s}
+.check[aria-checked="true"]{background:var(--mint-deep);border-color:var(--mint-deep)}
+.habit .hn{flex:1;font-weight:700;font-size:15px;line-height:1.3}
+.habit .hn small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge{text-align:center;border-radius:18px;padding:12px 6px;background:var(--mint-soft);font-size:12.5px;font-weight:800;line-height:1.25}
+.badge .bi{font-size:28px;display:block;margin-bottom:4px}
+.badge.locked{background:#F4F3F8;color:var(--muted)}
+.badge.locked .bi{filter:grayscale(1);opacity:.45}
+.badge.new{animation:pop .7s ease}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* tips */
+.breath{width:170px;height:170px;margin:8px auto 14px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--lav-2));display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--lav-deep);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px var(--lav-soft)}
+.breath.in{transform:scale(1.18)}
+.tip{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.tip:first-of-type{border-top:0}
+.tip .ic{font-size:22px}
+
+/* welcome */
+.hello{text-align:center;padding-top:8px}
+.hello .art{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(160deg,#DCD2FB,#E3F0FC);display:grid;place-items:center}
+.pref{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700;line-height:1.35}
+.pref:first-of-type{border-top:0}
+.pref div{flex:1}
+.pref small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.sticky{position:sticky;bottom:-28px;margin:0 -20px -28px;padding:14px 20px 26px;background:linear-gradient(rgba(248,246,255,0),var(--cloud) 35%)}
+
+/* overlays */
+.banner{position:absolute;top:52px;left:10px;right:10px;z-index:30;background:rgba(255,255,255,.98);border-radius:22px;padding:12px 14px;box-shadow:0 12px 30px rgba(46,42,71,.22);transform:translateY(-200%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.banner.show{transform:none}
+.banner .app{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.banner .app i{width:20px;height:20px;border-radius:6px;background:var(--lav-soft);display:grid;place-items:center;font-style:normal;font-size:12px}
+.banner p{margin:4px 0 10px;font-weight:700;font-size:15px;line-height:1.35}
+.banner .row button{flex:1;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px}
+.banner .row button.ok{background:var(--lav-deep);color:#fff;border-color:var(--lav-deep)}
+.toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;z-index:40;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px;white-space:nowrap;transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sheetbg{position:absolute;inset:0;z-index:35;background:rgba(46,42,71,.35);display:flex;align-items:flex-end}
+.sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 30px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:44px;height:5px;border-radius:9px;background:#D9D6E6;margin:0 auto 14px}
+
+/* phones and small windows: the app fills the screen */
+@media (max-width:820px){
+  body:not(.shot) .panel{display:none}
+  body:not(.shot) .stage{padding:0}
+  body:not(.shot) .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  body:not(.shot) .screen{width:100%;height:100%;border-radius:0}
+  body:not(.shot) .notch{display:none}
+}
+/* screenshot mode (?shot=1): phone only, no motion */
+body.shot{background:var(--cloud)}
+body.shot .panel{display:none}
+body.shot .stage{padding:28px;min-height:0;gap:0}
+body.shot *{animation:none!important;transition:none!important}
+/* bare mode (?shot=1&bare=1): just the 390 x 844 screen, for importing into Figma */
+body.bare .stage{padding:0;justify-content:flex-start;align-items:flex-start}  /* headless browsers have a minimum window width, so pin the screen to the corner */
+body.bare .phone{width:390px;height:844px;padding:0;border-radius:0;box-shadow:none;background:none}
+body.bare .screen{border-radius:0}
+body.bare .notch{display:none}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="panel" aria-label="About this prototype">
+    <span class="logo">🌱 MindPatch</span>
+    <h1>Interactive prototype</h1>
+    <p>An AI-assisted digital detox and wellness planner for students. Use the phone like a real app, or jump straight to a screen:</p>
+    <div class="jump">
+      <button data-jump="welcome">Welcome</button><button data-jump="home">Home</button><button data-jump="mood">Mood log</button><button data-jump="screen">Screen time</button><button data-jump="planner">AI planner</button><button data-jump="journal">Journal</button><button data-jump="habits">Habits</button><button data-jump="tips">Tips</button>
+    </div>
+    <h2>Try this</h2>
+    <ol class="try">
+      <li>Log your mood in one tap on Home</li>
+      <li>Sync or type in your screen time</li>
+      <li>Open the AI planner and tap <b>How this plan was made</b></li>
+      <li>Write three good things in the journal</li>
+      <li>Tick off today's habits and watch the plant grow</li>
+      <li>Try the 1-minute breathing exercise</li>
+    </ol>
+    <h2>Demo controls</h2>
+    <span class="ctl-label">Time of day</span>
+    <div class="seg"><button data-time="morning">Morning</button><button data-time="afternoon">Afternoon</button><button data-time="night">Night</button></div>
+    <span class="ctl-label">AI learning</span>
+    <div class="seg"><button data-day="1">Day 1 (new user)</button><button data-day="7">Day 7 (learned)</button></div>
+    <div><button class="reset" data-reset>↺ Reset demo</button></div>
+    <p class="small" style="margin-top:14px">Prototype only. All data is made up and stays in this browser tab. The "AI" is a set of transparent rules that simulate how the real planner would decide.</p>
+  </aside>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="status" aria-hidden="true"><span id="clock">16:51</span><span class="icons">▂▄▆ <span class="batt"></span></span></div>
+      <div class="banner" id="banner" role="status" aria-live="polite">
+        <div class="app"><i>🌱</i>MindPatch · now</div>
+        <p></p>
+        <div class="row"><button data-act="banner-later">Later</button><button class="ok" data-act="banner-go">Let's go</button></div>
+      </div>
+      <main class="view" id="view"></main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div id="sheetwrap"></div>
+      <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const P = new URLSearchParams(location.search);
+const SHOT = P.has('shot');
+
+/* ---------- fixed data ---------- */
+const TIMES = {morning: 490, afternoon: 1011, night: 1385};   // 08:10, 16:51, 23:05 (minutes after midnight)
+const MOODS = [
+  {v:1, e:'😞', name:'Very low', bg:'#FBE3D8', bar:'#F2B8A0'},
+  {v:2, e:'😕', name:'Low',      bg:'#FCEDE5', bar:'#F5CBB8'},
+  {v:3, e:'😐', name:'Okay',     bg:'#EEE9FE', bar:'#CFC4F5'},
+  {v:4, e:'🙂', name:'Good',     bg:'#E6F1FC', bar:'#A9CDF2'},
+  {v:5, e:'😄', name:'Great',    bg:'#E2F5EC', bar:'#8FD1B5'}];
+const ACTS = [{i:'🚶', t:'10-minute walk'}, {i:'🧘', t:'5-minute stretch'}, {i:'🌬️', t:'1-minute breathing'}, {i:'🎧', t:'One song, eyes closed'}, {i:'💧', t:'Water and a window break'}];
+const CATS = [{k:'study', n:'Study', c:'#A9CDF2'}, {k:'social', n:'Social media', c:'#B9A7F0'}, {k:'video', n:'Videos', c:'#F7D4C4'}, {k:'games', n:'Games', c:'#BFE6D6'}];
+const HOURS = [5,12,4,0,0,0,10,6,0,8,14,18,20,16,22,25,48,52];   // typical day, 06:00 to 23:00, minutes per hour
+const TAGS = ['Tired','Stressed','Anxious','Calm','Proud','Lonely','Bored','Happy'];
+const PROMPTS = ['Someone who made me smile','Something I did well today','A small moment I enjoyed','Something I am looking forward to'];
+const STICKERS = ['🌤','🌈','🌙','☕','🎧'];
+const HABIT_IDEAS = [{i:'📖', n:'Read 10 pages of a book'}, {i:'🌅', n:'No phone for 30 minutes after waking'}, {i:'🧘', n:'Stretch for 5 minutes'}, {i:'🤝', n:'Message a friend instead of scrolling'}];
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>',
+  mood:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9.5h.01M15 9.5h.01" stroke-width="3"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.9L17.7 9.7l-4.9 1.8L11 16.4l-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M18.5 14l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c0-9 5-15 15-16 0 10-6 15-15 16z"/><path d="M5 21l8-8"/></svg>'};
+const TABS = [['home','Home',I.home], ['mood','Mood',I.mood], ['planner','Planner',I.spark], ['journal','Journal',I.book], ['habits','Habits',I.leaf]];
+
+/* ---------- state ---------- */
+function fresh(){
+  return {
+    screen:'welcome', time:'afternoon', day:7, personalised:true, quietOn:true, focus:['sleep','scroll'],
+    moodToday:null, moodDraft:3, moodTags:[], moodNote:'', moodAt:null,
+    // last 6 days for Maya: mood (1-5) and minutes of scrolling after 22:00
+    history:[{d:'Wed',mood:3,late:70},{d:'Thu',mood:2,late:15},{d:'Fri',mood:4,late:80},{d:'Sat',mood:2,late:10},{d:'Sun',mood:2,late:90},{d:'Mon',mood:2,late:75}],
+    screenMin:{study:110, social:80, video:40, games:22}, source:'synced', synced:'2 min ago', syncing:false, manual:false,
+    study:[{s:960,e:1010},{s:1020,e:1080},{s:1170,e:1260}], bedtime:1410,
+    done:{}, swap:{}, why:{},
+    journal:[
+      {when:'Yesterday', st:'🌤', items:['Finished my chemistry notes early','Riya shared her snacks at lunch','A long hot shower after studying']},
+      {when:'Sunday', st:'🎧', items:['Walked to the market with Mum','Found a calm playlist for studying']},
+      {when:'Friday', st:'🌈', items:['Got 18/20 in the maths test','Laughed a lot at dinner']}],
+    jDraft:['','',''], jSticker:null, jWeek:3,
+    habits:[
+      {id:'bed', i:'📵', n:'Phone outside the bedroom at night', goal:7, done:false},
+      {id:'walk', i:'🚶', n:'10-minute walk', goal:5, done:false},
+      {id:'grat', i:'📓', n:'Write 3 good things', goal:7, done:false},
+      {id:'water', i:'💧', n:'Water during study', goal:7, done:true}],
+    streak:6, restDays:1, grew:false,
+    badges:[
+      {id:'first', i:'🌱', n:'First check-in', got:true}, {id:'early', i:'🌙', n:'Early night', got:true},
+      {id:'streak7', i:'🌿', n:'7-day streak', got:false, p:'6/7'}, {id:'grat7', i:'📓', n:'Gratitude week', got:false, p:'3/7'},
+      {id:'walk10', i:'🚶', n:'10 walks', got:false, p:'6/10'}, {id:'bal', i:'⚖️', n:'Balanced week', got:false, p:'0/7'}],
+    newBadge:null, sheet:false, newHabit:0, newGoal:5, breathing:false, bannerShown:false};
+}
+let S = fresh();
+// URL parameters, used for deep links and screenshots
+if (P.get('screen')) S.screen = P.get('screen');
+if (TIMES[P.get('time')] !== undefined) S.time = P.get('time');
+if (P.get('day')) S.day = +P.get('day');
+if (P.get('mood')) { S.moodToday = +P.get('mood'); S.moodDraft = S.moodToday; S.moodAt = TIMES[S.time]; }
+if (P.has('sheet')) S.sheet = true;
+if (SHOT) document.body.classList.add('shot');
+if (P.has('bare')) document.body.classList.add('bare');
+
+/* ---------- helpers ---------- */
+const pad = n => String(n).padStart(2, '0');
+const fmt = m => { m = ((m % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+const dur = m => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h ${pad(r)}m` : `${r}m`; };
+const now = () => TIMES[S.time];
+const quiet = t => S.quietOn && (t >= 1380 || t < 420);                 // 23:00 to 07:00
+const total = () => Object.values(S.screenMin).reduce((a, b) => a + b, 0);
+const M = v => MOODS[v - 1];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hist = () => S.day >= 5 ? S.history : [];                          // a day-1 user has no history yet
+const stage = () => S.streak >= 14 ? 3 : S.streak >= 7 ? 2 : S.streak >= 3 ? 1 : 0;
+const sw = (key, on, label) => `<button class="switch" role="switch" aria-checked="${on}" data-act="toggle" data-k="${key}" aria-label="${label}"></button>`;
+const moodButtons = () => `<div class="moods">${MOODS.map(m => `<button data-act="quickmood" data-v="${m.v}" aria-label="Log mood: ${m.name}">${m.e}</button>`).join('')}</div>`;
+const header = (title, sub, back) => `<div class="head">${back ? `<button class="back" data-go="${back}" aria-label="Back">‹</button>` : ''}<div class="grow1"><h1 class="h1">${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
+
+function plantSVG(stg, size){
+  const leaf = (y, right) => right
+    ? `<path d="M60 ${y}c12-1 18-9 16-17-11 1-16 8-16 17z" fill="#95D5B7"/>`
+    : `<path d="M60 ${y}c-12 0-18-8-16-16 11 0 16 7 16 16z" fill="#7CC8A4"/>`;
+  let g = '';
+  if (stg === 0) g = '<ellipse cx="60" cy="72" rx="7" ry="5" fill="#A98467"/><path d="M60 68c0-5 3-8 6-9" stroke="#3F8F6E" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  if (stg === 1) g = '<path d="M60 78V56" stroke="#3F8F6E" stroke-width="4" stroke-linecap="round"/>' + leaf(64) + leaf(60, 1);
+  if (stg >= 2) g = '<path d="M60 78V36" stroke="#3F8F6E" stroke-width="4" stroke-linecap="round"/>' + leaf(70) + leaf(64, 1) + leaf(56) + leaf(50, 1) + leaf(44);
+  if (stg === 3) g += '<g fill="#F7D4C4">' + [0,72,144,216,288].map(a => `<circle cx="${(60 + 8 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(32 + 8 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="6"/>`).join('') + '</g><circle cx="60" cy="32" r="5" fill="#F6C453"/>';
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" aria-hidden="true">${g}<rect x="33" y="76" width="54" height="10" rx="5" fill="#F2BCA6"/><path d="M37 86h46l-6 26a4 4 0 0 1-4 3H47a4 4 0 0 1-4-3z" fill="#F7D4C4"/></svg>`;
+}
+
+/* ---------- the AI planner: transparent rules (see docs/stage4-ai-logic.md) ---------- */
+function learnedPeak(){
+  const h = hist();
+  if (!S.personalised || h.length < 5) return null;                      // needs 5 days of logs
+  const avgLate = h.reduce((a, x) => a + x.late, 0) / h.length;
+  return avgLate >= 45 ? 1320 : null;                                    // heavy late scrolling: it usually starts around 22:00
+}
+function plan(){
+  const t = now(), tot = total(), mood = S.moodToday, peak = learnedPeak(), learned = peak !== null;
+  let items = []; const fired = [];
+  // R1: the brief's example rule
+  const r1 = mood !== null && mood < 3 && tot > 120 && !quiet(t);
+  if (r1) {
+    items.push({id:'r1', t, isNow:true, i:'🌿', title:'20-minute offline break', sub:'Stretch, get some water, or step outside', why:`Your mood is ${mood}/5 and you've had ${dur(tot)} of screen time today.`, rule:'R1', prio:1});
+    fired.push(['R1', 'Mood below 3 and more than 2 hours of screen time → suggest a 20-minute offline break']);
+  }
+  // R2: breaks at natural pauses (end of each study block), never mid-focus
+  const order = learned ? [0, 4, 1] : [1, 2, 4];                          // learned: this user accepts walks most
+  S.study.filter(b => b.e > t - 10).forEach((b, k) => {
+    const id = 'r2-' + b.e, a = ACTS[(order[k % 3] + (S.swap[id] || 0)) % ACTS.length], isNow = t >= b.e;
+    if (r1 && isNow) return;                                             // the 20-minute break replaces it
+    items.push({id, t:b.e, isNow, i:a.i, title:a.t, sub:`After your ${fmt(b.s)}–${fmt(b.e)} study block`, why:'Your study block ends here. Breaks work best at natural pauses, never in the middle of focus.', rule:'R2', prio:3, swappable:true});
+  });
+  if (items.some(x => x.rule === 'R2')) fired.push(['R2', 'A study block ends → plan a short break at that pause, never mid-focus']);
+  // R3: wind-down before bed, moved earlier once the AI has learned when scrolling starts
+  const std = S.bedtime - 30, wind = learned ? Math.min(std, peak + 30) : std;
+  if (t < S.bedtime) {
+    items.push({id:'r3', t:Math.max(wind, t), isNow:t >= wind, i:'🌙', title:'Wind-down: phone on charge outside your room', sub:`Bedtime ${fmt(S.bedtime)}`,
+      why: learned ? `You usually scroll most after ${fmt(peak)}, so MindPatch moved your wind-down from ${fmt(std)} to ${fmt(wind)}.` : `A standard wind-down 30 minutes before bedtime. MindPatch is still learning your patterns (day ${Math.min(S.day, 5)} of 5).`,
+      rule:'R3', prio:2});
+    fired.push(['R3', learned ? `Learned: late scrolling usually starts around ${fmt(peak)} → wind-down at ${fmt(wind)}` : 'Not enough history yet → standard wind-down 30 minutes before bedtime']);
+  }
+  // R4: three low days in a row → support, gentler plan
+  const last3 = [...hist().slice(-2).map(h => h.mood), mood];
+  const support = mood !== null && last3.length === 3 && last3.every(m => m <= 2);
+  if (support) fired.push(['R4', 'Mood 2 or lower for 3 days in a row → show support options and keep the plan gentle']);
+  // R5: good mood → light plan
+  if ((mood !== null && mood >= 4) || support) {
+    const firstBreak = items.find(x => x.rule === 'R2');
+    items = items.filter(x => x.rule !== 'R2' || x === firstBreak);
+    if (mood >= 4) fired.push(['R5', "Good mood → keep today's plan light (one break is enough)"]);
+  }
+  items.sort((a, b) => a.t - b.t);
+  // R6: at most 3 nudges a day, never in quiet hours; the most important items get them first
+  let n = 0;
+  [...items].sort((a, b) => a.prio - b.prio).forEach(x => { x.nudge = !quiet(x.t) && n < 3; if (x.nudge) n++; });
+  fired.push(['R6', 'At most 3 nudges a day, never during focus or quiet hours (23:00–07:00)']);
+  return {items, fired, support, learned, peak, wind, std, tot, mood};
+}
+const nextNudge = () => { const p = plan(); return p.items.find(x => x.nudge && !S.done[x.id]); };
+
+/* ---------- screens ---------- */
+const supportCard = () => `<div class="card blue" style="padding:14px 16px"><div class="row" style="align-items:flex-start;gap:10px"><span style="font-size:20px" aria-hidden="true">💙</span><div style="font-size:14px;line-height:1.45"><b>You've felt low for a few days.</b> You don't have to handle it alone: talk to someone you trust, or <a href="https://findahelpline.com" target="_blank" rel="noopener" style="color:var(--blue-deep);font-weight:800">find a free helpline</a>.</div></div></div>`;
+
+const VIEWS = {
+welcome(){
+  return `<div class="hello"><div class="art">${plantSVG(2, 120)}</div><h1 class="h1">Hi, I'm MindPatch</h1><p class="sub" style="margin:8px 12px 18px">A calm companion for balanced screen time.<br>No guilt, just small steps.</p></div>
+  <div class="card"><p class="label">What would you like help with?</p><div class="chips">${[['sleep','😴 Better sleep'],['focus','🎯 Focus while studying'],['stress','😌 Less stress'],['scroll','📵 Less scrolling']].map(([k, t]) => `<button class="chip ${S.focus.includes(k) ? 'on' : ''}" data-act="focus" data-k="${k}" aria-pressed="${S.focus.includes(k)}">${t}</button>`).join('')}</div></div>
+  <div class="card"><p class="label">Your privacy, your choice</p>
+    <div class="pref"><div>Personalise suggestions<small>Uses your mood and screen time to plan breaks</small></div>${sw('personalised', S.personalised, 'Personalise suggestions')}</div>
+    <div class="pref"><div>Journal stays on this phone<small>Never uploaded or shared</small></div><button class="switch" role="switch" aria-checked="true" disabled aria-label="Journal stays on this phone (always on)"></button></div>
+    <div class="pref"><div>Quiet hours 23:00–07:00<small>No nudges while you sleep</small></div>${sw('quietOn', S.quietOn, 'Quiet hours')}</div></div>
+  <p class="sub" style="font-size:13px;text-align:center;margin:0 6px 14px">No ads, and your data is never sold. MindPatch is not a medical app, but it can point you to real help if you need it.</p>
+  <div class="sticky"><button class="btn" data-go="home">Let's start</button></div>`;
+},
+home(){
+  const t = now(), p = plan(), nx = p.items.find(x => !S.done[x.id]), tot = total();
+  const greet = t < 720 ? 'Good morning' : t < 1080 ? 'Good afternoon' : t < 1320 ? 'Good evening' : 'Good night';
+  const m = S.moodToday && M(S.moodToday);
+  return `<div class="head"><div class="grow1"><h1 class="h1">${greet}, Maya</h1><div class="sub">Tuesday${quiet(t) ? ' · <span class="tag">🌙 Quiet hours: nudges paused</span>' : ''}</div></div><div class="av" aria-hidden="true">M</div></div>
+  <div class="card tint">${m
+    ? `<div class="between"><div><p class="label" style="margin:0 0 4px">Mood logged</p><div style="font-weight:800;font-size:18px">${m.e} ${m.name} <span class="muted" style="font-weight:600;font-size:14px">· ${fmt(S.moodAt)}</span></div></div><button class="link" data-go="mood">Add details</button></div>`
+    : `<p class="label" style="margin-bottom:2px">Quick check-in</p><div style="font-weight:800;font-size:18px">How are you feeling right now?</div>${moodButtons()}`}</div>
+  <div class="card tap" role="button" tabindex="0" data-go="screen" aria-label="Screen time today: ${dur(tot)}. Open details">
+    <div class="between"><p class="label" style="margin:0">Screen time today</p><span class="tag gray">${S.source === 'synced' ? 'Synced ' + S.synced : 'Entered manually'}</span></div>
+    <div class="big" style="margin-top:6px">${dur(tot)}</div>
+    <div class="stack">${CATS.map(c => `<i style="width:${S.screenMin[c.k] / Math.max(tot, 1) * 100}%;background:${c.c}"></i>`).join('')}</div>
+    <div class="legend">${CATS.map(c => `<span><i class="dot" style="background:${c.c}"></i>${c.n}</span>`).join('')}</div></div>
+  ${nx ? `<div class="card tap" role="button" tabindex="0" data-go="planner" aria-label="Open today's plan">
+    <div class="between"><p class="label" style="margin:0">${nx.isNow ? 'Right now' : 'Next break · ' + fmt(nx.t)}</p><span class="tag">✨ AI plan</span></div>
+    <div class="ititle" style="margin-top:8px"><span class="ic">${nx.i}</span><span>${nx.title}</span></div>
+    <div class="isub" style="margin-bottom:0">${nx.sub}</div></div>` : ''}
+  <div class="grid2">
+    <div class="card tap" role="button" tabindex="0" data-go="habits" style="text-align:center" aria-label="Habits: ${S.streak}-day streak"><div style="display:flex;justify-content:center">${plantSVG(stage(), 74)}</div><div style="font-weight:800">${S.streak}-day streak</div><div class="muted" style="font-size:13px">${S.restDays} rest day left</div></div>
+    <div class="card tap blue" role="button" tabindex="0" data-go="tips" aria-label="Tip of the day"><p class="label">Tip of the day</p><div style="font-size:26px">👀</div><div style="font-weight:800;line-height:1.3;margin-top:4px">Try the 20-20-20 rule for tired eyes</div></div>
+  </div>
+  <div class="card tap mint" role="button" tabindex="0" data-go="journal" aria-label="Open gratitude journal"><div class="row"><span style="font-size:26px">📓</span><div><div style="font-weight:800">Three good things</div><div class="muted" style="font-size:14px">A one-minute gratitude note before bed</div></div></div></div>`;
+},
+mood(){
+  const d = M(S.moodDraft), p = plan();
+  const week = [...hist(), {d:'Today', mood:S.moodToday, late:null}];
+  return `${header('How are you feeling?', 'Takes 5 seconds. Only you can see this.')}
+  <div class="moodface" style="background:${d.bg}" aria-hidden="true">${d.e}</div>
+  <div class="moodname">${d.name}</div>
+  <input type="range" min="1" max="5" step="1" value="${S.moodDraft}" data-act="moodrange" aria-label="Mood from very low to great" aria-valuetext="${d.name}">
+  <div class="scale"><span>Very low</span><span>Okay</span><span>Great</span></div>
+  <div class="card" style="margin-top:16px"><p class="label">What's going on? (optional)</p><div class="chips">${TAGS.map(t => `<button class="chip ${S.moodTags.includes(t) ? 'on' : ''}" data-act="tag" data-k="${t}" aria-pressed="${S.moodTags.includes(t)}">${t}</button>`).join('')}</div>
+    <textarea rows="2" placeholder="Anything on your mind?" data-act="moodnote" aria-label="Note about your mood" style="margin-top:12px">${esc(S.moodNote)}</textarea></div>
+  <button class="btn" data-act="savemood" style="margin-bottom:14px">${S.moodToday ? 'Update mood' : 'Save mood'}</button>
+  ${p.support ? supportCard() : ''}
+  ${S.moodToday !== null && S.moodToday < 3 && p.tot > 120 ? `<div class="card peach"><div style="font-weight:800">Low mood and ${dur(p.tot)} of screen time today</div><div class="muted" style="font-size:14px;margin:4px 0 10px">A 20-minute offline break could help. MindPatch has added one to today's plan.</div><button class="btn sm" data-go="planner">Open my plan</button></div>` : ''}
+  <div class="card"><div class="between"><p class="label" style="margin:0">This week</p><span class="muted" style="font-size:12.5px;font-weight:700">🌙 = 1h+ scrolling after 22:00</span></div>
+    <div class="week">${week.map(w => `<div class="wcol"><span class="wmoon">${w.late >= 60 ? '🌙' : ''}</span><i class="wbar" style="height:${w.mood ? w.mood * 20 : 20}px;${w.mood ? 'background:' + M(w.mood).bar : 'border:2px dashed var(--lav)'}" title="${w.d}: ${w.mood ? M(w.mood).name : 'not logged yet'}"></i><span>${w.d}</span></div>`).join('')}</div>
+    ${insight()}</div>`;
+},
+screen(){
+  const tot = total(), max = Math.max(...HOURS), avg = 277;
+  return `${header('Screen time', 'Today · Tuesday', 'home')}
+  <div class="card"><div class="between"><div><div class="big">${dur(tot)}</div><div class="muted" style="font-size:14px">${tot <= avg ? `${avg - tot} min less than your 7-day average` : `${tot - avg} min more than your 7-day average`}</div></div><span style="font-size:34px" aria-hidden="true">📱</span></div>
+    <div class="seg" style="display:flex;margin:14px 0 6px"><button class="${S.manual ? '' : 'on'}" data-act="sync" style="flex:1">${S.syncing ? '<span class="spin">↻</span> Syncing…' : '🔄 Sync'}</button><button class="${S.manual ? 'on' : ''}" data-act="manual" style="flex:1">✏️ Type it in</button></div>
+    <div class="muted" style="font-size:12.5px;text-align:center">${S.source === 'synced' ? `Synced from Digital Wellbeing ${S.synced}` : 'Entered by you · tap − or + to adjust'}</div></div>
+  <div class="card"><p class="label">By category</p>
+    ${CATS.map(c => `<div class="catrow"><div style="font-weight:700"><i class="dot" style="background:${c.c}"></i>${c.n}</div>${S.manual
+      ? `<div class="stepper"><button data-act="step" data-k="${c.k}" data-d="-10" aria-label="10 minutes less ${c.n}">−</button><b style="min-width:58px;text-align:center">${dur(S.screenMin[c.k])}</b><button data-act="step" data-k="${c.k}" data-d="10" aria-label="10 minutes more ${c.n}">+</button></div>`
+      : `<b>${dur(S.screenMin[c.k])}</b>`}<div class="catbar"><i style="width:${S.screenMin[c.k] / Math.max(tot, 1) * 100}%;background:${c.c}"></i></div></div>`).join('')}
+    <p class="muted" style="font-size:13px;margin:10px 0 0">Study time counts too, but MindPatch never nudges you about it.</p></div>
+  <div class="card"><p class="label">When you use your phone</p>${hist().length >= 5
+    ? `<div class="hours">${HOURS.map((m, i) => `<i class="${i >= 16 ? 'peak' : ''}" style="height:${Math.max(3, m / max * 100)}%" title="${pad(i + 6)}:00 · ${m} min"></i>`).join('')}</div><div class="hlabels"><span>06</span><span>12</span><span>18</span><span>24</span></div>
+       <div class="note" style="margin-top:12px">Your scrolling peaks between <b>22:00 and 00:00</b>, when it's hardest to stop and easiest to lose sleep.</div><button class="btn sm ghost" data-go="planner">Plan a calmer evening</button>`
+    : `<p class="muted" style="font-size:14px;margin:0">Patterns appear after 5 days of data (day ${S.day} of 5).</p>`}</div>`;
+},
+planner(){
+  const p = plan();
+  return `${header("Today's detox plan", 'Made by MindPatch AI · rule-based prototype')}
+  ${S.moodToday === null ? `<div class="card tint"><div style="font-weight:800">Log your mood for a better plan</div>${moodButtons()}</div>` : ''}
+  <div class="inputs" aria-label="What the plan is based on"><span>${p.mood ? M(p.mood).e + ' Mood ' + p.mood + '/5' : '😶 Mood not logged'}</span><span>📱 ${dur(p.tot)}</span><span>🕒 ${fmt(now())}</span><span>📚 Study until ${fmt(S.study[S.study.length - 1].e)}</span><span>🛏 Bed ${fmt(S.bedtime)}</span></div>
+  ${p.support ? supportCard() : ''}
+  <div class="tl">${p.items.map(it => { const st = S.done[it.id]; return `<div class="item ${st || ''}"><div class="time ${it.isNow ? 'nowt' : ''}">${it.isNow ? 'Now' : fmt(it.t)}</div><div class="card">
+    <div class="ititle"><span class="ic">${it.i}</span><span style="flex:1">${it.title}</span><button class="whyb" data-act="why" data-id="${it.id}" aria-expanded="${!!S.why[it.id]}">${S.why[it.id] ? 'Hide' : 'ⓘ Why?'}</button></div>
+    <div class="isub">${it.sub} · ${it.nudge ? '🔔 nudge' : 'in-app only'}</div>
+    ${S.why[it.id] ? `<div class="note">💡 ${it.why}</div>` : ''}
+    <div class="iact">${st
+      ? `<span class="tag ${st === 'done' ? 'mint' : 'gray'}">${st === 'done' ? '✓ Accepted' : 'Skipped'}</span><button data-act="undo" data-id="${it.id}">Undo</button>`
+      : `<button class="ok" data-act="accept" data-id="${it.id}">✓ Accept</button>${it.swappable ? `<button data-act="swap" data-id="${it.id}">↻ Swap</button>` : ''}<button data-act="skip" data-id="${it.id}">Skip</button>`}</div>
+  </div></div>`; }).join('')}</div>
+  <div class="card ${p.learned ? 'mint' : ''}"><div class="between"><p class="label" style="margin:0">What MindPatch has learned</p>${sw('personalised', S.personalised, 'Personalised suggestions')}</div>
+    ${!S.personalised ? `<p style="margin:8px 0 0;font-size:14.5px">Personalisation is off. You get a standard plan, and your history isn't used.</p>`
+      : p.learned ? `<ul style="margin:8px 0 0;padding-left:18px;line-height:1.55;font-size:14.5px"><li>You usually scroll most after <b>${fmt(p.peak)}</b> → wind-down moved from ${fmt(p.std)} to <b>${fmt(p.wind)}</b>.</li><li>You accept walks more than breathing breaks → walks come first.</li></ul><p class="muted" style="font-size:12.5px;margin:8px 0 0">Learned from your first 5 days of mood and screen-time logs.</p>`
+      : `<p style="margin:8px 0 0;font-size:14.5px">Still learning (day ${Math.min(S.day, 5)} of 5). MindPatch needs 5 days of mood and screen-time logs before it personalises your plan.</p>`}</div>
+  <details ${P.has('how') ? 'open' : ''}><summary>How this plan was made</summary><ul class="rules">${p.fired.map(([r, t]) => `<li><b>✓ ${r}</b><span>${t}</span></li>`).join('')}</ul></details>
+  <button class="btn ghost" data-act="preview">🔔 Preview a nudge</button>
+  <p class="muted" style="font-size:12.5px;text-align:center;margin:12px 0 0">Max 3 nudges a day · never during focus · silent 23:00–07:00</p>`;
+},
+journal(){
+  return `${header('Gratitude journal', '<span class="tag mint">🔒 Only on this phone</span>')}
+  <div class="card tint"><p class="label">Three good things about today</p>
+    ${[0, 1, 2].map(i => `<div class="jline"><span>${i + 1}</span><input class="field" value="${esc(S.jDraft[i])}" data-act="jline" data-i="${i}" placeholder="${['Something that went well', 'Someone who helped you', 'A small moment you enjoyed'][i]}" aria-label="Good thing ${i + 1}"></div>`).join('')}
+    <p class="label" style="margin-top:6px">Need an idea? Tap one</p>
+    <div class="chips scroll">${PROMPTS.map((t, i) => `<button class="chip" data-act="prompt" data-i="${i}">${t}</button>`).join('')}</div></div>
+  <div class="card"><p class="label">How did today feel?</p><div class="stickers">${STICKERS.map(s => `<button class="${S.jSticker === s ? 'on' : ''}" data-act="sticker" data-k="${s}" aria-pressed="${S.jSticker === s}" aria-label="Sticker ${s}">${s}</button>`).join('')}</div></div>
+  <button class="btn" data-act="savejournal" style="margin-bottom:14px">Save today's note</button>
+  <div class="card"><div class="between"><p class="label" style="margin:0">Past entries</p><span class="tag">✨ ${S.jWeek} days this week</span></div>
+    ${S.journal.map(e => `<div class="entry"><div style="font-weight:800">${e.st || '📓'} ${e.when}</div><ul>${e.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+},
+habits(){
+  const doneN = S.habits.filter(h => h.done).length, st = stage(), next = [3, 7, 14][st];
+  return `${header('Habits & rewards', 'Small steps, every day')}
+  <div class="card tint"><div class="hero"><div class="${S.grew ? 'grew' : ''}">${plantSVG(st, 110)}</div><div><div class="big" style="font-size:30px">${S.streak}-day streak</div><div style="font-weight:700">${['🌰 Seed', '🌱 Sprout', '🌿 Young plant', '🌸 In bloom'][st]}</div><div class="muted" style="font-size:13.5px;margin-top:4px">${st < 3 ? `${next - S.streak} more day${next - S.streak === 1 ? '' : 's'} to grow` : 'Fully grown!'}</div></div></div>
+    <div class="note" style="margin:12px 0 0;background:#fff">🛡 <b>${S.restDays} rest day left</b> this week. Missing a day won't break your streak.</div></div>
+  <div class="card"><div class="between"><p class="label" style="margin:0">Today</p><span class="tag ${doneN === S.habits.length ? 'mint' : ''}">${doneN}/${S.habits.length} done</span></div>
+    ${S.habits.map(h => `<div class="habit"><button class="check" role="checkbox" aria-checked="${h.done}" data-act="habit" data-id="${h.id}" aria-label="${h.n}">${h.done ? '✓' : ''}</button><div class="hn">${h.i} ${h.n}<small>Goal: ${h.goal} days a week</small></div></div>`).join('')}
+    <button class="btn ghost sm" data-act="sheet" style="margin-top:10px;width:100%">＋ Add a habit</button></div>
+  <div class="card"><p class="label">Badges</p><div class="badges">${S.badges.map(b => `<div class="badge ${b.got ? '' : 'locked'} ${S.newBadge === b.id ? 'new' : ''}"><span class="bi">${b.i}</span>${b.n}${b.got ? '' : `<div class="muted" style="font-weight:700;margin-top:2px">${b.p}</div>`}</div>`).join('')}</div></div>
+  <p class="muted" style="font-size:12.5px;text-align:center;margin:0">Rewards come from real-life actions, never from time spent in the app.</p>`;
+},
+tips(){
+  return `${header('Daily wellness', 'Small things that help', 'home')}
+  <div class="card blue"><p class="label">Tip of the day</p><div class="row" style="align-items:flex-start"><span style="font-size:30px" aria-hidden="true">👀</span><div><div style="font-weight:800;font-size:17px">The 20-20-20 rule</div><div style="font-size:14.5px;line-height:1.5;margin-top:4px">Every 20 minutes of screen time, look at something about 6 metres (20 feet) away for 20 seconds.</div></div></div></div>
+  <div class="card" style="text-align:center"><p class="label">1-minute box breathing</p><div class="breath" id="breath" aria-live="polite">${S.breathing ? 'Breathe in' : 'Ready?'}</div><button class="btn ${S.breathing ? 'ghost' : ''}" data-act="breathe">${S.breathing ? 'Stop' : 'Start breathing'}</button><p class="muted" style="font-size:13px;margin:10px 0 0">In for 4 · hold for 4 · out for 4 · hold for 4</p></div>
+  <div class="card"><p class="label">More ideas</p>${[['🔌','Charge your phone outside your bedroom','Out of reach means out of mind at night.'],['⏱','Study in 50-minute blocks','Then take a real break away from screens.'],['⚫','Try grayscale at night','Many people find their phone less tempting without colour.'],['💬','Message a friend instead of scrolling','Talking with close friends tends to feel better than scrolling a feed.']].map(([i, t, d]) => `<div class="tip"><span class="ic" aria-hidden="true">${i}</span><div><b>${t}</b><div class="muted">${d}</div></div></div>`).join('')}</div>`;
+}};
+
+function insight(){
+  const h = hist();
+  if (h.length < 5) return `<p class="muted" style="font-size:14px;margin:10px 0 0">Log your mood for 5 days to start seeing patterns.</p>`;
+  const moods = [...h.map(x => x.mood), S.moodToday];
+  let late = 0, lateLow = 0, early = 0, earlyLow = 0;
+  h.forEach((x, i) => { const next = moods[i + 1]; if (next == null) return; if (x.late >= 60) { late++; if (next <= 2) lateLow++; } else { early++; if (next <= 2) earlyLow++; } });
+  return `<div class="note" style="margin:12px 0 0">After late-night scrolling, your next-day mood was low <b>${lateLow} of ${late}</b> times. After earlier nights: <b>${earlyLow} of ${early}</b>. <span class="muted">A pattern, not proof.</span></div>`;
+}
+function sheetHTML(){
+  return `<div class="sheetbg" data-act="closesheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="Add a habit">
+  <div class="grab"></div><h2 class="h1" style="font-size:22px">Add a habit</h2><p class="sub" style="margin-bottom:12px">Start small. You can change it anytime.</p>
+  ${HABIT_IDEAS.map((h, i) => `<button class="chip ${S.newHabit === i ? 'on' : ''}" data-act="pickhabit" data-i="${i}" aria-pressed="${S.newHabit === i}" style="display:block;width:100%;text-align:left;margin-bottom:8px;border-radius:16px">${h.i} ${h.n}</button>`).join('')}
+  <div class="between" style="margin:10px 0 16px"><b>Days a week</b><div class="stepper"><button data-act="goal" data-d="-1" aria-label="Fewer days">−</button><b style="min-width:30px;text-align:center">${S.newGoal}</b><button data-act="goal" data-d="1" aria-label="More days">+</button></div></div>
+  <button class="btn" data-act="addhabit">Add habit</button></div></div>`;
+}
+
+/* ---------- rendering ---------- */
+function render(anim){
+  const v = $('#view');
+  v.innerHTML = (VIEWS[S.screen] || VIEWS.home)();
+  if (anim) { v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); v.scrollTop = 0; }
+  $('#clock').textContent = fmt(now());
+  $('#tabbar').hidden = S.screen === 'welcome';
+  const tabFor = {screen:'home', tips:'home'}[S.screen] || S.screen;
+  document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.go === tabFor; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-jump]').forEach(b => b.classList.toggle('on', b.dataset.jump === S.screen));
+  document.querySelectorAll('[data-time]').forEach(b => b.classList.toggle('on', b.dataset.time === S.time));
+  document.querySelectorAll('[data-day]').forEach(b => b.classList.toggle('on', +b.dataset.day === S.day));
+  $('#sheetwrap').innerHTML = S.sheet ? sheetHTML() : '';
+  maybeBanner();
+}
+function go(s){ if (breathT) stopBreath(); S.screen = s; S.newBadge = null; render(true); }
+
+let toastT, bannerT, breathT = null, breathPhase = 0;
+function toast(msg){ const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400); }
+function showBanner(it){
+  if (!it) return;
+  const b = $('#banner');
+  b.querySelector('p').textContent =
+    it.rule === 'R1' ? 'Low mood and lots of screen time today. A 20-minute offline break could help 🌿' :
+    it.rule === 'R3' ? 'Time to wind down. Put your phone on charge outside your room 🌙' :
+    it.isNow ? `Your study block just ended. Next: ${it.title.toLowerCase()} ${it.i}` : `At ${fmt(it.t)}: ${it.title.toLowerCase()} ${it.i}`;
+  b.dataset.id = it.id; b.classList.add('show');
+  clearTimeout(bannerT); if (!SHOT) bannerT = setTimeout(hideBanner, 9000);
+}
+function hideBanner(){ $('#banner').classList.remove('show'); }
+function maybeBanner(){
+  if (SHOT || S.screen !== 'home' || S.bannerShown || quiet(now())) return;
+  const it = nextNudge();
+  if (!it || !(it.isNow || it.t - now() <= 10)) return;                    // only nudge when it's actually time
+  S.bannerShown = true;
+  setTimeout(() => { if (S.screen === 'home') showBanner(it); }, 2200);
+}
+function startBreath(){ S.breathing = true; render(); breathPhase = 0; stepBreath(); breathT = setInterval(stepBreath, 4000); }
+function stepBreath(){
+  const el = $('#breath'); if (!el) { stopBreath(); return; }
+  if (breathPhase >= 16) { stopBreath(true); return; }                     // 4 rounds of 4 x 4 seconds
+  el.textContent = ['Breathe in', 'Hold', 'Breathe out', 'Hold'][breathPhase % 4];
+  el.classList.toggle('in', breathPhase % 4 < 2); breathPhase++;
+}
+function stopBreath(finished){ clearInterval(breathT); breathT = null; S.breathing = false; if (S.screen === 'tips') render(); if (finished) toast('Nice. One minute of calm ✨'); }
+
+function logMood(v, fromMoodScreen){ S.moodToday = v; S.moodDraft = v; S.moodAt = now(); render(); toast(fromMoodScreen ? 'Mood saved 💜' : `Logged: ${M(v).e} ${M(v).name}`); }
+function setHabit(id, val){
+  const h = S.habits.find(x => x.id === id); if (!h) return; h.done = val;
+  const all = S.habits.every(x => x.done), badge = S.badges.find(x => x.id === 'streak7');
+  if (all && !S.grew) { S.streak++; S.grew = true; if (S.streak >= 7 && !badge.got) { badge.got = true; S.newBadge = 'streak7'; } return S.newBadge ? 'Your plant grew 🌿 Badge unlocked!' : 'All done! Your plant grew 🌿'; }
+  if (!all && S.grew) { S.streak--; S.grew = false; if (S.streak < 7) badge.got = false; S.newBadge = null; }
+  return '';
+}
+
+function act(a, d, el, e){
+  switch (a) {
+    case 'focus': S.focus = S.focus.includes(d.k) ? S.focus.filter(x => x !== d.k) : [...S.focus, d.k]; render(); break;
+    case 'toggle': S[d.k] = !S[d.k]; render(); if (d.k === 'personalised') toast(S.personalised ? 'Personalised suggestions on' : 'Personalisation off: standard plan'); break;
+    case 'quickmood': logMood(+d.v); break;
+    case 'tag': S.moodTags = S.moodTags.includes(d.k) ? S.moodTags.filter(x => x !== d.k) : [...S.moodTags, d.k]; render(); break;
+    case 'savemood': logMood(S.moodDraft, true); break;
+    case 'sync':
+      if (S.syncing) return; S.syncing = true; S.manual = false; render();
+      setTimeout(() => { S.syncing = false; S.source = 'synced'; S.synced = 'just now'; S.screenMin = {study:110, social:80, video:40, games:22}; render(); toast('Synced with Digital Wellbeing'); }, 1200); break;
+    case 'manual': S.manual = true; S.source = 'manual'; render(); break;
+    case 'step': S.screenMin[d.k] = Math.max(0, Math.min(600, S.screenMin[d.k] + Number(d.d))); render(); break;
+    case 'accept': {
+      const it = plan().items.find(x => x.id === d.id); S.done[d.id] = 'done';
+      const msg = it && /walk/.test(it.title) ? setHabit('walk', true) : '';
+      render(); toast(msg || 'Nice! Enjoy your break 🌿'); break; }
+    case 'skip': S.done[d.id] = 'skipped'; render(); toast('Skipped. No problem.'); break;
+    case 'undo': delete S.done[d.id]; render(); break;
+    case 'swap': S.swap[d.id] = (S.swap[d.id] || 0) + 1; render(); break;
+    case 'why': S.why[d.id] = !S.why[d.id]; render(); break;
+    case 'preview': if (quiet(now())) toast('Quiet hours: MindPatch stays silent'); else showBanner(nextNudge() || plan().items[0]); break;
+    case 'prompt': {
+      let i = S.jDraft.findIndex(x => !x.trim()); if (i < 0) i = 2;
+      S.jDraft[i] = PROMPTS[+d.i] + ': '; render();
+      const inp = document.querySelector(`[data-act="jline"][data-i="${i}"]`); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } break; }
+    case 'sticker': S.jSticker = S.jSticker === d.k ? null : d.k; render(); break;
+    case 'savejournal': {
+      const items = S.jDraft.map(x => x.trim()).filter(Boolean);
+      if (!items.length) { toast('Write at least one good thing'); return; }
+      S.journal.unshift({when:'Today', st:S.jSticker, items}); S.jDraft = ['', '', '']; S.jSticker = null; S.jWeek++;
+      const msg = setHabit('grat', true); render(); toast(msg || `Saved ✨ ${S.jWeek} days of gratitude this week`); break; }
+    case 'habit': { const h = S.habits.find(x => x.id === d.id); const msg = setHabit(d.id, !h.done); render(); if (msg) toast(msg); break; }
+    case 'sheet': S.sheet = true; render(); break;
+    case 'closesheet': if (e.target !== el) return; S.sheet = false; render(); break;
+    case 'pickhabit': S.newHabit = +d.i; render(); break;
+    case 'goal': S.newGoal = Math.max(1, Math.min(7, S.newGoal + Number(d.d))); render(); break;
+    case 'addhabit': { const h = HABIT_IDEAS[S.newHabit]; S.habits.push({id:'h' + Date.now(), i:h.i, n:h.n, goal:S.newGoal, done:false}); S.sheet = false; render(); toast('Habit added. Start small 🌱'); break; }
+    case 'breathe': if (S.breathing) stopBreath(); else startBreath(); break;
+    case 'banner-later': hideBanner(); toast("Okay. I'll check in later."); break;
+    case 'banner-go': { const id = $('#banner').dataset.id; if (id) S.done[id] = 'done'; hideBanner(); go('planner'); toast('Enjoy your break 🌿'); break; }
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act],[data-go],[data-jump],[data-time],[data-day],[data-reset]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.jump) { go(d.jump); return; }
+  if (d.time) { S.time = d.time; S.bannerShown = false; hideBanner(); render(); return; }
+  if (d.day) { S.day = +d.day; render(); return; }
+  if ('reset' in d) { if (breathT) stopBreath(); S = fresh(); hideBanner(); render(true); return; }
+  if (d.act) { act(d.act, d, el, e); return; }
+  if (d.go) go(d.go);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-go]')) { e.preventDefault(); go(e.target.dataset.go); }
+  if (e.key === 'Escape' && S.sheet) { S.sheet = false; render(); }
+});
+document.addEventListener('input', e => {
+  const d = e.target.dataset;
+  if (d.act === 'moodrange') {
+    S.moodDraft = +e.target.value; const m = M(S.moodDraft), f = $('.moodface');
+    f.textContent = m.e; f.style.background = m.bg; $('.moodname').textContent = m.name; e.target.setAttribute('aria-valuetext', m.name);
+  }
+  if (d.act === 'moodnote') S.moodNote = e.target.value;
+  if (d.act === 'jline') S.jDraft[+d.i] = e.target.value;
+});
+
+$('#tabbar').innerHTML = TABS.map(([id, label, icon]) => `<button class="tab" data-go="${id}">${icon}<span>${label}</span></button>`).join('');
+render(true);
+if (SHOT && P.has('banner')) showBanner(nextNudge());
+if (P.get('scroll')) $('#view').scrollTop = +P.get('scroll');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+day,weekday,ai_phase,mood_1_to_5,screen_total_min,study_min,social_video_games_min,scroll_after_22_min,wind_down_suggested,wind_down_followed,breaks_offered,breaks_accepted
+1,Wed,learning,3,265,105,160,70,23:00,no,stretch|breathing|water,stretch
+2,Thu,learning,2,250,120,130,15,23:00,yes,stretch|breathing|water,walk (swapped from breathing)|water
+3,Fri,learning,4,290,90,200,80,23:00,no,stretch|breathing,none
+4,Sat,learning,2,230,60,170,10,23:00,yes,stretch|breathing,walk (swapped from breathing)|stretch
+5,Sun,learning,2,310,70,240,90,23:00,no,stretch|breathing|water,walk (swapped from breathing)
+6,Mon,personalised,2,275,110,165,75,22:30,no,walk|water|stretch,walk|water
+7,Tue,personalised,2,252,110,142,60,22:30,yes,walk|water|stretch,walk|stretch
+8,Wed,personalised,3,240,115,125,45,22:30,yes,walk|water|stretch,walk|water
+9,Thu,personalised,3,255,120,135,50,22:30,no,walk|water|stretch,walk|stretch
+10,Fri,personalised,4,230,100,130,30,22:30,yes,walk|water,walk|water
+11,Sat,personalised,3,215,60,155,25,22:30,yes,walk|water,walk
+12,Sun,personalised,4,225,65,160,35,22:30,yes,walk|water,walk|water
+13,Mon,personalised,4,220,115,105,20,22:30,yes,walk|water|stretch,walk|water|stretch
+14,Tue,personalised,4,210,110,100,15,22:30,yes,walk|water|stretch,walk|water|stretch
