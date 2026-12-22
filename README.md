@@ -7,6 +7,7 @@
 | | |
 |---|---|
 | **Student** | Shivam Bhuva |
+| **School** | Udgam School for Children |
 | **Scenario** | Scenario 2: MindPatch, a digital detox and wellness planner |
 
 <p align="center">
